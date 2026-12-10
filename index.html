@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1420">
   <meta name="description" content="Minjae Choi’s research and writing on numerical methods and scientific machine learning.">
   <title>Minjae Choi | Scientific Computing</title>
-  <link rel="stylesheet" href="styles.css?v=editorial-home">
+  <link rel="stylesheet" href="styles.css?v=compact-home">
   <script src="main.js?v=editorial-home" defer></script>
   <script>
     (() => {
@@ -49,15 +49,19 @@
     </section>
 
     <div class="shell home-content">
-      <section aria-labelledby="latest-post">
-        <h2 id="latest-post">Latest post</h2>
-        <article>
-          <a class="home-post" href="blog/coarse-to-fine-pinns/index.html" aria-labelledby="home-post-title">
-            <img src="assets/coarse-to-fine-home.webp" alt="The same Poisson solution shown on three progressively finer grids" width="1440" height="432">
-            <h3 id="home-post-title">Why train PINNs from coarse to fine?</h3>
-            <span class="home-post-action">Read the post <span aria-hidden="true">→</span></span>
-          </a>
-        </article>
+      <section aria-labelledby="latest-posts">
+        <h2 id="latest-posts">Latest posts</h2>
+        <ul class="home-posts" role="list">
+          <li>
+            <a class="home-post" href="blog/coarse-to-fine-pinns/index.html" aria-labelledby="home-mpu-post-title">
+              <div class="home-post-copy">
+                <h3 id="home-mpu-post-title">Why train PINNs from coarse to fine?</h3>
+                <time datetime="2026-12-10">December 10, 2026</time>
+              </div>
+              <img src="assets/mpu-parameter-transfer.jpg" alt="MPU-PINNs training workflow from coarse to fine" width="3114" height="906" decoding="async">
+            </a>
+          </li>
+        </ul>
       </section>
       <section class="home-research" aria-labelledby="home-research-title">
         <h2 id="home-research-title">Research</h2>

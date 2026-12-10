@@ -31,13 +31,19 @@
   color: var(--paper);
 }
 
+.home .nav-inner,
+.home-intro .shell,
+.home-content {
+  max-width: 1120px;
+}
+
 .home-intro {
-  padding: clamp(104px, 8vw, 152px) 0 clamp(38px, 3.4vw, 60px);
+  padding: clamp(93px, 7.4vw, 106px) 0 clamp(24px, 2.5vw, 34px);
 }
 
 .home-intro h1 {
   margin: 0;
-  font: 400 clamp(38px, 5vw, 88px)/1.04 'DM Serif Text', Georgia, serif;
+  font: 400 clamp(30px, 4.1vw, 52px)/1.08 'DM Serif Text', Georgia, serif;
   letter-spacing: -.025em;
   text-wrap: balance;
 }
@@ -47,41 +53,75 @@
 }
 
 .home-intro p {
-  margin: clamp(16px, 2vw, 28px) 0 0;
+  margin: 12px 0 0;
   color: var(--muted);
-  font-size: clamp(16px, 2vw, 30px);
+  font-size: clamp(15px, 1.5vw, 18px);
   line-height: 1.5;
 }
 
 .home-content {
   display: grid;
   grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
-  gap: clamp(25px, 3.25vw, 58px);
-  padding: clamp(29px, 3.6vw, 60px) 0 clamp(38px, 4vw, 75px);
+  gap: clamp(22px, 3.2vw, 40px);
+  padding: clamp(22px, 2.7vw, 34px) 0 44px;
 }
 
 .home-content h2 {
-  margin: 0 0 clamp(16px, 1.8vw, 29px);
-  font: 700 clamp(24px, 2.9vw, 46px)/1.15 'Space Grotesk', sans-serif;
+  margin: 0 0 14px;
+  font: 700 clamp(21px, 2.3vw, 28px)/1.2 'Space Grotesk', sans-serif;
   letter-spacing: -.04em;
 }
 
+.home-posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-dark);
+}
+
+.home-posts li {
+  border-bottom: 1px solid var(--line-dark);
+}
+
 .home-post {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 2vw, 22px);
+  min-height: 76px;
+  padding: 11px 0;
+}
+
+.home-post-copy {
+  min-width: 0;
 }
 
 .home-post img {
-  width: 100%;
+  flex: none;
+  width: clamp(92px, 14vw, 156px);
+  padding: 5px;
+  background: var(--white);
+  border: 1px solid var(--line-dark);
 }
 
 .home-post h3 {
-  margin: clamp(12px, 1.4vw, 23px) 0 10px;
-  font: 400 clamp(27px, 3.4vw, 56px)/1.13 'DM Serif Text', Georgia, serif;
-  letter-spacing: -.02em;
-  text-wrap: balance;
+  margin: 0 0 3px;
+  font: 400 clamp(18px, 1.9vw, 24px)/1.2 'DM Serif Text', Georgia, serif;
 }
 
-.home-post-action,
+.home-post time {
+  display: block;
+  color: #526673;
+  font-size: 13px;
+}
+
+.home-post:hover h3,
+.home-post:focus-visible h3 {
+  color: #275969;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 .home-research a {
   color: #275969;
   font-weight: 700;
@@ -90,16 +130,9 @@
   text-decoration-thickness: 1px;
 }
 
-.home-post-action {
-  display: inline-flex;
-  align-items: center;
-  gap: .45em;
-  font-size: clamp(17px, 1.8vw, 26px);
-}
-
 .home-research {
   border-left: 1px solid var(--line-dark);
-  padding-left: clamp(22px, 3.25vw, 58px);
+  padding-left: clamp(22px, 3.2vw, 40px);
 }
 
 .home-research ul {
@@ -109,17 +142,16 @@
 }
 
 .home-research li + li {
-  margin-top: clamp(13px, 2.25vw, 36px);
+  margin-top: 8px;
 }
 
 .home-research a {
   display: inline-block;
-  padding-block: 4px;
-  font-size: clamp(18px, 2vw, 30px);
+  padding-block: 5px;
+  font-size: clamp(16px, 1.5vw, 19px);
   line-height: 1.4;
 }
 
-.home-post:hover .home-post-action,
 .home-research a:hover {
   color: var(--ink);
   text-decoration-thickness: 2px;
