@@ -31,14 +31,10 @@
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
 
   const meter = document.querySelector('#scroll-meter-fill');
-  const orbit = document.querySelector('.hero-orbit');
   let scrollQueued = false;
   const updateScroll = () => {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     meter.style.transform = `scaleX(${Math.min(1, window.scrollY / maxScroll)})`;
-    if (orbit && !reducedMotion.matches && window.scrollY < window.innerHeight * 1.5) {
-      orbit.style.transform = `translate3d(0, ${window.scrollY * 0.22}px, 0) rotate(${window.scrollY * 0.018}deg)`;
-    }
     scrollQueued = false;
   };
   window.addEventListener('scroll', () => {

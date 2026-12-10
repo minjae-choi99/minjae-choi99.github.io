@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1420">
-  <meta name="description" content="Choi Minjae — scientific computing, numerical analysis, physics-informed AI, and simulation.">
-  <title>CHOI MINJAE — Scientific Computing Engineer</title>
+  <meta name="description" content="Minjae Choi’s research and writing on numerical methods and scientific machine learning.">
+  <title>Minjae Choi | Scientific Computing</title>
   <link rel="stylesheet" href="styles.css">
   <script src="main.js" defer></script>
   <script>
@@ -24,7 +24,7 @@
     })();
   </script>
 </head>
-<body id="top">
+<body id="top" class="home">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-meter" aria-hidden="true"><span id="scroll-meter-fill"></span></div>
   <header class="site-header">
@@ -41,16 +41,33 @@
   </header>
 
   <main id="main">
-    <section class="hero section-dark" aria-labelledby="hero-title">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-orbit" aria-hidden="true"><span class="orbit-one"></span><span class="orbit-two"></span><span class="orbit-core"></span></div>
-      <div class="shell hero-content">
-        <p class="eyebrow reveal">SCIENTIFIC COMPUTING ENGINEER <span class="eyebrow-line"></span> CHOI MINJAE</p>
-        <h1 id="hero-title" class="reveal">Computing<br><em>physics,</em><br>efficiently<span class="accent">.</span></h1>
-        <div class="hero-bottom reveal"><p>I develop computational methods for physical problems, from numerical PDE solvers to physics-informed machine learning.</p><a class="round-link" href="research/index.html"><span>Explore<br>research</span><span class="arrow-down" aria-hidden="true">↘</span></a></div>
+    <section class="home-intro section-dark" aria-labelledby="home-title">
+      <div class="shell">
+        <h1 id="home-title"><span>Rooted in mathematics,</span> <span>driven by curiosity.</span></h1>
+        <p>Notes on numerical methods and scientific machine learning.</p>
       </div>
-      <div class="hero-foot shell"><span>NUMERICAL ANALYSIS&nbsp; · &nbsp;FEM&nbsp; · &nbsp;PHYSICS-INFORMED AI</span></div>
     </section>
+
+    <div class="shell home-content">
+      <section aria-labelledby="latest-post">
+        <h2 id="latest-post">Latest post</h2>
+        <article>
+          <a class="home-post" href="blog/coarse-to-fine-pinns/index.html" aria-labelledby="home-post-title">
+            <img src="assets/coarse-to-fine-home.webp" alt="The same Poisson solution shown on three progressively finer grids" width="1440" height="432">
+            <h3 id="home-post-title">Why train PINNs from coarse to fine?</h3>
+            <span class="home-post-action">Read the post <span aria-hidden="true">→</span></span>
+          </a>
+        </article>
+      </section>
+      <section class="home-research" aria-labelledby="home-research-title">
+        <h2 id="home-research-title">Research</h2>
+        <ul>
+          <li><a href="research/mpu-pinns/index.html">MPU-PINNs</a></li>
+          <li><a href="research/3d-poisson-fem/index.html">3D Poisson FEM</a></li>
+          <li><a href="research/thermal-digital-twin/index.html">Thermal Digital Twin</a></li>
+        </ul>
+      </section>
+    </div>
   </main>
 </body>
 </html>
