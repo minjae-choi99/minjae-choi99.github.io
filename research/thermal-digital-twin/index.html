@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1420">
+  <meta name="description" content="A physics-informed inverse heat problem for estimating temperature and diffusivity from synthetic sensors.">
+  <title>Thermal Digital Twin | Choi Minjae</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-meter" aria-hidden="true"><span id="scroll-meter-fill"></span></div>
+  <header class="site-header">
+    <div class="shell nav-inner">
+      <a class="brand" href="../../index.html" aria-label="Minjae Choi, home">Minjae Choi</a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="../../about/index.html">About</a>
+        <a href="../index.html">Research</a>
+        <a href="../../blog/index.html">Blog</a>
+        <a href="../../about/index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="deep-section section-dark" aria-labelledby="project-title">
+      <div class="shell research-page-nav">
+        <a class="research-back" href="../index.html"><span aria-hidden="true">←</span> All research projects</a>
+      </div>
+      <div class="shell deep-layout">
+        <div class="deep-copy reveal">
+          <span class="index">INVERSE HEAT PROBLEM</span>
+          <h1 id="project-title">Thermal Digital Twin</h1>
+          <p>How much can ten temperature sensors tell us about a heated plate? I built a physics-informed model that reconstructs the temperature between sensors and estimates thermal diffusivity, the material property that controls how quickly heat spreads.</p>
+          <div class="thermal-stats">
+            <div>
+              <strong>1.644%</strong><span>Temperature field error (relative L²)</span>
+            </div>
+            <div>
+              <strong>0.370%</strong><span>Diffusivity estimation error</span>
+            </div>
+          </div>
+          <p class="stat-note">Conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup> run with one seed and noise-free synthetic sensors.</p>
+          <a class="line-link" href="https://github.com/minjae-choi99/Physics-Informed-Thermal-Digital-Twin" target="_blank" rel="noopener noreferrer">View project on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="deep-figure reveal">
+          <img src="../../assets/thermal-t20.png" alt="Temperature rise at 20 seconds: finite-difference reference, PINN estimate, and absolute error" width="1680" height="532" loading="lazy">
+          <figcaption>Temperature rise at 20 s. The reference and prediction share a color scale, and the third panel shows absolute error.</figcaption>
+        </figure>
+      </div>
+      <div class="shell project-notes">
+        <section>
+          <h2>Checking the solver against an exact solution</h2>
+          <p>I first tested the heat equation on a unit square with a sinusoidal initial temperature and edges held at zero. The temperature pattern keeps its shape and decays at a known rate. This gives an exact reference for checking both the finite-difference solver and the inverse model.</p>
+          <p>Across a 51 × 51 grid and 21 times, the finite-difference solution had a relative L² error of 0.00539%. Given sensor readings from the exact solution, the conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup> estimated a diffusivity of 0.00999651 against the prescribed 0.01. Its temperature field error was 0.226%.</p>
+        </section>
+        <figure class="deep-figure">
+          <img src="../../assets/thermal-benchmark.png" alt="Four maps at t = 1 showing the exact solution, finite-difference solution, PINN prediction, and absolute prediction error" width="2240" height="532" loading="lazy">
+          <figcaption>The unit-square benchmark at t = 1. The first three panels show the same decaying temperature pattern. The fourth isolates the PINN’s error against the exact solution.</figcaption>
+        </figure>
+      </div>
+      <div class="shell project-notes">
+        <section>
+          <h2>From ten sensors to a temperature field</h2>
+          <p>The plate measures 0.20 × 0.10 m. It starts at 20 °C, with its edges held at that temperature. A Gaussian heat source centered at (0.15 m, 0.05 m) heats the plate for 20 seconds. Its position and strength are known. The unknowns are the temperature rise throughout the plate and its diffusivity, <var>α</var>.</p>
+          <p>A five-point finite-difference solver generates a reference temperature field. Sampling it at ten locations over 41 times gives 410 synthetic readings. These are the only temperature observations used in training. The full 81 × 41 spatial grid at each saved time is used to score the reconstruction.</p>
+        </section>
+        <section>
+          <h2>Learning where there is no sensor</h2>
+          <p>A PyTorch network takes position and time as inputs and predicts temperature rise. It has four hidden layers of 64 tanh units each. Between sensors, automatic differentiation gives the time derivative and spatial derivatives needed to check whether a prediction satisfies the heat equation.</p>
+          <p>In the conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup>, the loss combines the heat-equation residual, the initial and boundary conditions, and the sensor mismatch. Their weights are 1, 10, 10, and 10 respectively. Training updates both the network and a positive diffusivity parameter for 5,000 Adam epochs, followed by up to 300 L-BFGS iterations.</p>
+        </section>
+      </div>
+      <div class="shell project-notes">
+        <section>
+          <h2>Recovering the material properties</h2>
+          <p>The conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup> run started with <var>α</var> = 4.0 × 10<sup>−5</sup> m²/s and converged to 8.46744 × 10<sup>−5</sup> m²/s. The simulation reference was 8.43621 × 10<sup>−5</sup> m²/s. With density and heat capacity known, <span class="project-formula">k = αρc<sub>p</sub></span> gives a conductivity of 205.76 W/(m·K), close to the configured 205 W/(m·K).</p>
+          <p>Across the plate and all saved times, the temperature reconstruction had a root-mean-square error of 0.125 K. The largest absolute error was 1.560 K.</p>
+        </section>
+        <figure class="deep-figure">
+          <img src="../../assets/thermal-diffusivity.png" alt="Learned thermal diffusivity during Adam training, with the final L-BFGS estimate close to the reference value" width="1120" height="490" loading="lazy">
+          <figcaption>The blue curve tracks diffusivity after each Adam update. The star marks the final L-BFGS estimate. The dashed line shows the reference value withheld during training.</figcaption>
+        </figure>
+      </div>
+      <section class="shell project-results" aria-labelledby="thermal-results-title">
+        <h2 id="thermal-results-title">Comparing four inverse runs</h2>
+        <p>The conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup> uses fixed loss weights. The extended PINNs (XPINNs)<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 2, XPINNs">[2]</a></sup> divide the plate into halves or quarters, fit a network in each region, and share one diffusivity across them. Penalties on temperature, spatial gradients, and equation residuals couple the networks at their interfaces. The self-adaptive PINN (SA-PINN)<sup class="reference-call"><a href="#ref-sa-pinns" aria-label="Reference 3, SA-PINNs">[3]</a></sup> learns weights for individual physics, initial, and boundary points while keeping the sensor weight fixed.</p>
+        <p>All four plate runs used seed 42, ten noise-free sensor locations, and an RTX 5060 Ti. Field error is the relative L² error in temperature rise across every saved grid point and time.</p>
+        <table class="project-table" aria-labelledby="thermal-results-title">
+          <thead>
+            <tr><th scope="col">Method</th><th scope="col">Field error</th><th scope="col">Diffusivity error</th><th scope="col">Training time</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup></th><td>1.644%</td><td>0.370%</td><td>112.1 s</td></tr>
+            <tr><th scope="row">SA-PINN<sup class="reference-call"><a href="#ref-sa-pinns" aria-label="Reference 3, SA-PINNs">[3]</a></sup></th><td>1.921%</td><td>0.583%</td><td>194.6 s</td></tr>
+            <tr><th scope="row">XPINN<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 2, XPINNs">[2]</a></sup> (2 subdomains)</th><td>2.316%</td><td>1.611%</td><td>612.1 s</td></tr>
+            <tr><th scope="row">XPINN<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 2, XPINNs">[2]</a></sup> (4 subdomains)</th><td>2.339%</td><td>2.089%</td><td>1,351.5 s</td></tr>
+          </tbody>
+        </table>
+        <p>For this sensor layout and seed, the conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup> had the lowest field and diffusivity errors and the shortest training time. The four-region XPINN<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 2, XPINNs">[2]</a></sup> trained four networks and enforced agreement along four interface segments, which increased the work per epoch.</p>
+      </section>
+      <div class="shell project-notes">
+        <section>
+          <h2>Running the experiments</h2>
+          <p>The Jupyter notebooks cover the analytical benchmark, the heated plate, and experiments that vary sensor count, measurement noise, and random seed. They use the same Python training code as the command-line interface. Each run saves its configuration, sensor readings, model checkpoint, predictions, and metrics together.</p>
+          <p>The repository also implements coarse-to-fine MPU-PINN training for both problems. Full GPU accuracy results for that extension are pending.</p>
+          <a class="line-link" href="https://github.com/minjae-choi99/Physics-Informed-Thermal-Digital-Twin/blob/67aa88aae42b6f1936fc53bfe117a40b0eff8076/notebooks/02_thermal_digital_twin.ipynb">Open the plate experiment notebook <span aria-hidden="true">↗</span></a>
+        </section>
+        <section>
+          <h2>Exploring a saved run</h2>
+          <p>In the Streamlit dashboard, select a trained model and move through time to compare its prediction, the finite-difference field, and the local error. The error for the selected frame shows when the reconstruction struggles. The full space-time metric summarizes the entire run.</p>
+          <p>For XPINNs<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 2, XPINNs">[2]</a></sup>, the dashboard shows the interface losses. For SA-PINNs<sup class="reference-call"><a href="#ref-sa-pinns" aria-label="Reference 3, SA-PINNs">[3]</a></sup>, it shows how the learned point weights evolved. A downloadable report includes the configuration, metrics, sensor readings, training history, and figures.</p>
+          <a class="line-link" href="https://github.com/minjae-choi99/Physics-Informed-Thermal-Digital-Twin/blob/67aa88aae42b6f1936fc53bfe117a40b0eff8076/docs/dashboard-guide.md">Read the dashboard guide <span aria-hidden="true">↗</span></a>
+        </section>
+      </div>
+      <section class="shell project-results" aria-labelledby="thermal-references-title">
+        <h2 id="thermal-references-title">References</h2>
+        <ol class="reference-list">
+          <li id="ref-conventional-pinns">M. Raissi, P. Perdikaris, G. E. Karniadakis. <cite>Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations</cite>. <i>Journal of Computational Physics</i> 378 (2019) 686–707. <a href="https://doi.org/10.1016/j.jcp.2018.10.045" aria-label="DOI for Conventional PINNs">DOI</a></li>
+          <li id="ref-xpinns">A. D. Jagtap, G. E. Karniadakis. <cite>Extended physics-informed neural networks (XPINNs): A generalized space-time domain decomposition based deep learning framework for nonlinear partial differential equations</cite>. <i>Commun. Comput. Phys.</i> 28 (2020) 2002–2041. <a href="https://doi.org/10.4208/cicp.OA-2020-0164" aria-label="DOI for XPINNs">DOI</a></li>
+          <li id="ref-sa-pinns">L. D. McClenny, U. M. Braga-Neto. <cite>Self-adaptive physics-informed neural networks</cite>. <i>Journal of Computational Physics</i> 474 (2023) 111722. <a href="https://doi.org/10.1016/j.jcp.2022.111722" aria-label="DOI for SA-PINNs">DOI</a></li>
+        </ol>
+      </section>
+    </article>
+  </main>
+  <footer class="research-footer section-dark">
+    <div class="shell"><a href="#top">Back to top ↑</a></div>
+  </footer>
+</body>
+</html>

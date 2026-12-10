@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1420">
+  <meta name="description" content="Coarse-to-fine training for physics-informed neural networks, with Poisson and Helmholtz benchmarks and a study of adaptive loss weighting.">
+  <title>MPU-PINNs | Choi Minjae</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-meter" aria-hidden="true"><span id="scroll-meter-fill"></span></div>
+  <header class="site-header">
+    <div class="shell nav-inner">
+      <a class="brand" href="../../index.html" aria-label="Minjae Choi, home">Minjae Choi</a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="../../about/index.html">About</a>
+        <a href="../index.html">Research</a>
+        <a href="../../blog/index.html">Blog</a>
+        <a href="../../about/index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="deep-section section-dark" aria-labelledby="project-title">
+      <div class="shell research-page-nav">
+        <a class="research-back" href="../index.html"><span aria-hidden="true">←</span> All research projects</a>
+      </div>
+      <div class="shell deep-layout">
+        <div class="deep-copy reveal">
+          <span class="index">COARSE-TO-FINE TRAINING</span>
+          <h1 id="project-title">MPU-PINNs</h1>
+          <p>Multigrid-based parameter-updated PINNs solve PDEs by training a single neural network on progressively denser sets of collocation points. Carrying the learned weights and biases from one level to the next shifts much of the training to levels where each epoch is cheaper.</p>
+          <a class="line-link" href="https://arxiv.org/html/2607.14665v1" target="_blank" rel="noopener noreferrer">Read the preprint <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="deep-figure reveal">
+          <img src="../../assets/mpu-parameter-transfer.jpg" alt="Learned network parameters initialize training on the next finer set of collocation points" width="3114" height="906" loading="lazy">
+          <figcaption>Figure 1 from the MPU-PINNs preprint · coarse-to-fine workflow</figcaption>
+        </figure>
+      </div>
+      <div class="shell project-notes">
+        <section>
+          <h2>Why start with fewer points?</h2>
+          <p>A conventional physics-informed neural network (PINN)<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup> predicts the solution at any input coordinate. Training minimizes a weighted sum of two terms. The PDE residual measures how well the prediction satisfies the equation at interior points. The boundary loss measures how closely it matches the prescribed values along the boundary.</p>
+          <p>Computing the residual requires differentiating the network at each point. Starting with fewer points makes each early epoch cheaper and lets the network learn the broad shape of the solution before it sees the finer discretization.</p>
+        </section>
+        <section>
+          <h2>Parameter transfer and point selection</h2>
+          <p>At the first level, the network starts from random weights. Training continues until the loss reaches a prescribed tolerance or the epoch limit is reached. The next level uses more collocation points and starts from the previous level’s weights and biases.</p>
+          <p>Algorithm 1 uses nested uniform points, retaining previous points as it refines the grid. Algorithm 2 draws a fresh set of interior points at each level. Boundary points are uniformly spaced in both variants. On smooth 2D Poisson, both use the same seven levels, from 81 to 263,169 interior points.</p>
+        </section>
+      </div>
+      <section class="shell project-results" aria-labelledby="mpu-results-title">
+        <h2 id="mpu-results-title">Benchmark problems</h2>
+        <p>Each entry shows mean training time and relative solution error across five independent runs. The Poisson problem with nonzero boundary values comes from the master’s thesis. The other cases are also reported in the preprint.</p>
+        <p>The full studies also compare against SA-PINNs<sup class="reference-call"><a href="#ref-sa-pinns" aria-label="Reference 3, SA-PINNs">[3]</a></sup>, which learn weights for individual training points. The oscillatory Poisson and Helmholtz tests include XPINNs<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 2, XPINNs">[2]</a></sup>, which train separate networks on subdomains.</p>
+        <table class="project-table" aria-labelledby="mpu-results-title">
+          <thead>
+            <tr><th scope="col">Problem</th><th scope="col">Conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup></th><th scope="col">MPU-PINNs</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Smooth 2D Poisson</th><td>1,650.98 s<br>0.381%</td><td>51.51 s<br>0.328% (uniform)</td></tr>
+            <tr><th scope="row">2D Poisson with nonzero boundary values</th><td>1,978.42 s<br>0.0427%</td><td>69.51 s<br>0.0469% (uniform)</td></tr>
+            <tr><th scope="row">Convection–diffusion–reaction</th><td>6,560.93 s<br>0.687%</td><td>502.25 s<br>0.682% (uniform)</td></tr>
+            <tr><th scope="row">Helmholtz</th><td>10,323.76 s<br>1.805%</td><td>885.38 s<br>2.124% (random)</td></tr>
+          </tbody>
+        </table>
+        <p>For smooth Poisson, the uniform variant averaged one epoch on the finest level. The conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup> averaged about 8,344 epochs on that same level. In the thesis’s second Poisson example, the prescribed boundary values are nonzero. The uniform variant reached a similar error to the baseline in about 1/28 of the time.</p>
+      </section>
+      <div class="shell project-notes">
+        <section>
+          <h2>Choosing the starting level</h2>
+          <p>The convection–diffusion–reaction solution changes sharply near an interior circle. To resolve that transition early, training starts at level 4 with 4,225 interior points. The uniform variant then averages about 56 epochs at the finest level, compared with about 31,848 for the conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup>.</p>
+        </section>
+        <section>
+          <h2>Scaling the residual for oscillatory solutions</h2>
+          <p>PINNs tend to learn broad variations before rapid oscillations, a behavior known as spectral bias. In the oscillatory Poisson and Helmholtz tests, the PDE residual is scaled by 1/<var>k</var>², where <var>k</var> is the wavenumber. This preserves the equation’s solution and changes the balance between the residual and boundary loss.</p>
+          <p>On oscillatory Poisson, the uniform variant with scaling took 417.84 s and reached 2.220% relative error. The unscaled setup took 1,037.33 s and reached 23.435%. The scaled setup also used a different balance of loss weights.</p>
+        </section>
+      </div>
+      <section class="shell project-results" aria-labelledby="mpu-ntk-title">
+        <h2 id="mpu-ntk-title">Adaptive loss weighting in the master’s thesis</h2>
+        <p>The thesis tests whether a neural tangent kernel (NTK) can automate the choice of PDE and boundary loss weights. It uses the trace of each loss term’s NTK block to estimate how quickly that term learns, then gives more weight to the term with the smaller trace. A Hutchinson estimator approximates the traces without constructing the full kernel matrices.</p>
+        <figure class="deep-figure">
+          <img src="../../assets/mpu-ntk-loss-weights.png" alt="The boundary loss carries more weight for most of training in both the smooth and oscillatory Poisson examples" width="1187" height="342" loading="lazy">
+          <figcaption>Figure 5.1 from Minjae Choi’s master’s thesis. Loss weights over training for (a) smooth Poisson and (b) oscillatory Poisson, with uniform sampling. The right panel uses a logarithmic vertical axis.</figcaption>
+        </figure>
+        <table class="project-table" aria-labelledby="mpu-ntk-title">
+          <thead>
+            <tr><th scope="col">Problem and sampling</th><th scope="col">Manual weights</th><th scope="col">NTK weights</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Smooth Poisson, uniform</th><td>51.51 s<br>0.328%</td><td>173.22 s<br>0.276%</td></tr>
+            <tr><th scope="row">Smooth Poisson, random</th><td>67.78 s<br>0.301%</td><td>159.52 s<br>0.901%</td></tr>
+            <tr><th scope="row">Oscillatory Poisson, uniform</th><td>417.84 s<br>2.220%</td><td>666.27 s<br>3.119%</td></tr>
+            <tr><th scope="row">Oscillatory Poisson, random</th><td>420.16 s<br>2.994%</td><td>569.69 s<br>5.009%</td></tr>
+          </tbody>
+        </table>
+        <p>NTK weighting improved accuracy for smooth Poisson with uniform sampling, at about 3.4× the training time. All four tested settings took longer with NTK weighting. The other three also had higher relative errors, so the benefits depended on the problem and sampling method.</p>
+      </section>
+      <section class="shell project-results" aria-labelledby="mpu-sources-title">
+        <h2 id="mpu-sources-title">Research sources</h2>
+        <p>Minjae Choi, Dukhwan Shin, Youngsoo Yang, and Eunjung Lee. <cite>A new strategy for physics-informed neural networks based on hierarchical collocation point refinement</cite>. arXiv preprint, 2026.</p>
+        <p>Minjae Choi. <cite>A New Strategy for Physics-Informed Neural Networks (PINNs) via Multi-Level Structure</cite>. Master’s thesis, Yonsei University, August 2026. Chapters 4 and 5.</p>
+      </section>
+      <section class="shell project-results" aria-labelledby="mpu-references-title">
+        <h2 id="mpu-references-title">References</h2>
+        <ol class="reference-list">
+          <li id="ref-conventional-pinns">M. Raissi, P. Perdikaris, G. E. Karniadakis. <cite>Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations</cite>. <i>Journal of Computational Physics</i> 378 (2019) 686–707. <a href="https://doi.org/10.1016/j.jcp.2018.10.045" aria-label="DOI for Conventional PINNs">DOI</a></li>
+          <li id="ref-xpinns">A. D. Jagtap, G. E. Karniadakis. <cite>Extended physics-informed neural networks (XPINNs): A generalized space-time domain decomposition based deep learning framework for nonlinear partial differential equations</cite>. <i>Commun. Comput. Phys.</i> 28 (2020) 2002–2041. <a href="https://doi.org/10.4208/cicp.OA-2020-0164" aria-label="DOI for XPINNs">DOI</a></li>
+          <li id="ref-sa-pinns">L. D. McClenny, U. M. Braga-Neto. <cite>Self-adaptive physics-informed neural networks</cite>. <i>Journal of Computational Physics</i> 474 (2023) 111722. <a href="https://doi.org/10.1016/j.jcp.2022.111722" aria-label="DOI for SA-PINNs">DOI</a></li>
+        </ol>
+      </section>
+    </article>
+  </main>
+  <footer class="research-footer section-dark">
+    <div class="shell"><a href="#top">Back to top ↑</a></div>
+  </footer>
+</body>
+</html>

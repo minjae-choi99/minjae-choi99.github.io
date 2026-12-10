@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1420">
+  <meta name="description" content="A tetrahedral finite element solver for the 3D Poisson equation with CPU and CUDA implementations.">
+  <title>3D Poisson FEM | Choi Minjae</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-meter" aria-hidden="true"><span id="scroll-meter-fill"></span></div>
+  <header class="site-header">
+    <div class="shell nav-inner">
+      <a class="brand" href="../../index.html" aria-label="Minjae Choi, home">Minjae Choi</a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="../../about/index.html">About</a>
+        <a href="../index.html">Research</a>
+        <a href="../../blog/index.html">Blog</a>
+        <a href="../../about/index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="deep-section section-dark" aria-labelledby="project-title">
+      <div class="shell research-page-nav">
+        <a class="research-back" href="../index.html"><span aria-hidden="true">←</span> All research projects</a>
+      </div>
+      <div class="shell deep-layout">
+        <div class="deep-copy reveal">
+          <span class="index">TETRAHEDRAL FINITE ELEMENTS</span>
+          <h1 id="project-title">3D Poisson FEM</h1>
+          <h2>What is this code?</h2>
+          <p>This project solves the three-dimensional Poisson equation using the finite element method (FEM). It provides two implementations of the same problem, one in C++ for the CPU and one in CUDA for the GPU.</p>
+          <h2>Problem Description</h2>
+          <p>On the unit cube Ω = (0, 1)³, the equation is <span class="project-formula">−Δu = 3π² sin(πx) sin(πy) sin(πz)</span>, with <var>u</var> = 0 on all six faces.</p>
+          <p>The exact solution is <span class="project-formula">u(x, y, z) = sin(πx) sin(πy) sin(πz)</span>. Both solvers compare their computed values against it and report the root-mean-square (RMS) and maximum absolute errors at the mesh nodes.</p>
+          <a class="line-link" href="https://github.com/minjae-choi99/FEM_3D_Poisson" target="_blank" rel="noopener noreferrer">View project on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="deep-figure reveal">
+          <img src="../../assets/fem-midplane.png" alt="Exact Poisson solution on the z = 0.5 plane, with a central peak and zero values along the edges" width="1053" height="1018" loading="lazy">
+          <figcaption>The exact solution on the central plane, z = 0.5. It reaches 1 at the center of the cube and vanishes on its boundary.</figcaption>
+        </figure>
+      </div>
+      <section class="shell project-results" aria-labelledby="convergence-title">
+        <h2 id="convergence-title">FEM formulation and convergence</h2>
+        <p>The weak form seeks <var>u</var> such that <span class="project-formula">∫<sub>Ω</sub> ∇u · ∇v dV = ∫<sub>Ω</sub> fv dV</span> for every test function <var>v</var> that vanishes on the boundary. The solvers approximate this problem with continuous, piecewise-linear basis functions on tetrahedra.</p>
+        <p>For a smooth solution on a shape-regular mesh, linear FEM has a continuous L² error of order <var>h</var>². The plots measure the RMS difference at the nodes for <var>n</var> = 8, 16, 32, 64, and 128, where <var>h</var> = 1/<var>n</var>. On the finer meshes, halving the spacing reduces the measured error by about a factor of four, consistent with second-order convergence.</p>
+        <div class="convergence-figures">
+          <figure class="deep-figure">
+            <img src="../../assets/fem-cpu-convergence.png" alt="CPU nodal RMS error versus mesh resolution, with a dashed second-order reference line" width="1155" height="908" loading="lazy">
+            <figcaption>CPU convergence. The dashed line shows the expected n<sup>−2</sup> trend.</figcaption>
+          </figure>
+          <figure class="deep-figure">
+            <img src="../../assets/fem-gpu-convergence.png" alt="GPU nodal RMS error approaches the second-order reference as the mesh is refined" width="1155" height="908" loading="lazy">
+            <figcaption>GPU convergence on the same five mesh resolutions.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="shell project-results" aria-labelledby="timing-title">
+        <h2 id="timing-title">CPU and GPU timing on WSL2</h2>
+        <p>The repository reports the median of three end-to-end runs per mesh on WSL2 with an Intel Core i7-11700 and NVIDIA RTX 5060 Ti. Both executables used the same input files and conjugate-gradient tolerance of 10<sup>−10</sup>. The timings include startup and file loading.</p>
+        <table class="project-table" aria-labelledby="timing-title">
+          <thead>
+            <tr><th scope="col">Mesh <var>n</var></th><th scope="col">CPU (s)</th><th scope="col">GPU (s)</th><th scope="col">Faster</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">16</th><td>0.0262</td><td>0.3109</td><td>CPU · 11.9×</td></tr>
+            <tr><th scope="row">32</th><td>0.2192</td><td>0.4384</td><td>CPU · 2.0×</td></tr>
+            <tr><th scope="row">64</th><td>2.8118</td><td>1.0102</td><td>GPU · 2.78×</td></tr>
+            <tr><th scope="row">128</th><td>27.4427</td><td>6.1169</td><td>GPU · 4.49×</td></tr>
+          </tbody>
+        </table>
+        <p>On this machine the CPU finished first at <var>n</var> = 16 and 32, and the GPU finished first at 64 and 128. Both solvers reported the same nodal RMS errors to the printed precision.</p>
+      </section>
+      <div class="shell project-notes">
+        <section>
+          <h2>File / Code Structure</h2>
+          <p><code>FEM_3D_Poisson_CPU/</code> contains the C++ solver and <code>FEM_3D_Poisson_GPU/</code> contains the CUDA solver. Each has its own source and header directories. Both use the root CMake configuration.</p>
+        </section>
+        <section>
+          <h2>Code Flow</h2>
+          <p><code>generate_mesh.py</code> writes node coordinates and tetrahedron indices to <code>Txt_files/Unit_domain/</code>. Run either executable from the repository root with the mesh resolution as its first argument. The solver appends its error to <code>Results/</code>. After runs at two or more resolutions, <code>Compute_convergence.py</code> calculates the rates and plots the errors.</p>
+        </section>
+      </div>
+      <div class="shell project-notes">
+        <section>
+          <h2>Build and run</h2>
+          <p>The build guide covers dependencies, CMake commands for each solver, and a first run on the <var>n</var> = 8 mesh.</p>
+          <a class="line-link" href="https://github.com/minjae-choi99/FEM_3D_Poisson/blob/828fa09c96c2b92ad4f2b228d26ba0890c2a4b6f/BUILD_AND_RUN.md">Build and run instructions <span aria-hidden="true">↗</span></a>
+        </section>
+        <section>
+          <h2>Changing the equation</h2>
+          <p>The CPU version defines the source term, exact solution, and boundary values in <code>poisson_sin.cpp</code>. The GPU version uses <code>poisson_sin.cuh</code>. Update both definitions to compare the solvers on a different problem.</p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer class="research-footer section-dark">
+    <div class="shell"><a href="#top">Back to top ↑</a></div>
+  </footer>
+</body>
+</html>

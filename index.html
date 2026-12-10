@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1420">
+  <meta name="description" content="Choi Minjae — scientific computing, numerical analysis, physics-informed AI, and simulation.">
+  <title>CHOI MINJAE — Scientific Computing Engineer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+  <script>
+    (() => {
+      function redirectMovedSection() {
+        const hash = window.location.hash;
+        if (['#about', '#contact'].includes(hash)) {
+          window.location.replace(`about/index.html${hash}`);
+        } else if (['#work', '#methods', '#mpu', '#fem', '#thermal'].includes(hash)) {
+          window.location.replace(`research/index.html${hash}`);
+        }
+      }
+
+      window.addEventListener('hashchange', redirectMovedSection);
+      redirectMovedSection();
+    })();
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-meter" aria-hidden="true"><span id="scroll-meter-fill"></span></div>
+  <header class="site-header">
+    <div class="shell nav-inner">
+      <a class="brand" href="index.html" aria-label="Minjae Choi, home" aria-current="page">Minjae Choi</a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="about/index.html">About</a>
+        <a href="research/index.html">Research</a>
+        <a href="blog/index.html">Blog</a>
+        <a href="about/index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section-dark" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-orbit" aria-hidden="true"><span class="orbit-one"></span><span class="orbit-two"></span><span class="orbit-core"></span></div>
+      <div class="shell hero-content">
+        <p class="eyebrow reveal">SCIENTIFIC COMPUTING ENGINEER <span class="eyebrow-line"></span> CHOI MINJAE</p>
+        <h1 id="hero-title" class="reveal">Computing<br><em>physics,</em><br>efficiently<span class="accent">.</span></h1>
+        <div class="hero-bottom reveal"><p>I develop computational methods for physical problems, from numerical PDE solvers to physics-informed machine learning.</p><a class="round-link" href="research/index.html"><span>Explore<br>research</span><span class="arrow-down" aria-hidden="true">↘</span></a></div>
+      </div>
+      <div class="hero-foot shell"><span>NUMERICAL ANALYSIS&nbsp; · &nbsp;FEM&nbsp; · &nbsp;PHYSICS-INFORMED AI</span></div>
+    </section>
+  </main>
+</body>
+</html>
