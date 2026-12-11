@@ -455,3 +455,11 @@
     font-size: 13px;
   }
 }
+
+@media (max-width: 380px) {
+  .mpi-scaling-table th,
+  .mpi-scaling-table td {
+    padding-inline: 2px;
+    font-size: 12px;
+  }
+}

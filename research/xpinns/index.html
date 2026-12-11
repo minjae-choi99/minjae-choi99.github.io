@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1420">
+  <meta name="description" content="Training time, parallel efficiency, and solution error for MPI-based XPINNs on rectangular and irregular Poisson domains.">
+  <title>XPINNs with MPI | Choi Minjae</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-meter" aria-hidden="true"><span id="scroll-meter-fill"></span></div>
+  <header class="site-header">
+    <div class="shell nav-inner">
+      <a class="brand" href="../../index.html" aria-label="Minjae Choi, home">Minjae Choi</a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="../../about/index.html">About</a>
+        <a href="../index.html">Research</a>
+        <a href="../../blog/index.html">Blog</a>
+        <a href="../../about/index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="deep-section section-dark" aria-labelledby="project-title">
+      <div class="shell research-page-nav">
+        <a class="research-back" href="../index.html"><span aria-hidden="true">←</span> All research projects</a>
+      </div>
+      <div class="shell deep-layout">
+        <div class="deep-copy">
+          <h1 id="project-title">XPINNs with MPI</h1>
+          <p>How much training time can a physics-informed neural network save by splitting the domain, and how accurately does it still solve the equation?</p>
+          <p>I assigned one network to each MPI process and tested the predictions against two exact Poisson solutions. On the unit square, four processes finished in about 10 minutes versus 66 minutes for one. Relative L2 error rose from 1.65% to 7.70%.</p>
+          <a class="line-link" href="https://github.com/minjae-choi99/XPINNs" target="_blank" rel="noopener noreferrer">View project on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="deep-figure">
+          <img src="../../assets/xpinns/training-time-and-error.png" alt="From one to eight MPI processes, training time falls from 3,959.4 to 368.2 seconds and relative L2 error rises from 1.65% to 23.90%. All four measurements appear in the table below." width="1440" height="810">
+          <figcaption>Unit-square Poisson problem, 30,000 epochs. Each row compares training time and error for the same CPU process count.</figcaption>
+        </figure>
+      </div>
+
+      <section class="shell project-results" aria-labelledby="rectangular-title">
+        <h2 id="rectangular-title">Scaling on the unit square</h2>
+        <p>The exact solution, <span class="project-formula">u(x, y) = sin(πx) sin(πy)</span>, vanishes on the boundary and peaks at the center. A single PINN learns that surface over the entire square. In the partitioned runs, each network learns its own region. Neighboring networks exchange predictions and PDE residuals at their shared edge every epoch.</p>
+        <table class="project-table mpi-scaling-table" aria-labelledby="rectangular-title">
+          <thead>
+            <tr><th scope="col">MPI processes</th><th scope="col">Time (s)</th><th scope="col">Speedup</th><th scope="col">Efficiency</th><th scope="col">Relative L2 error</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>3,959.4</td><td>1.00×</td><td>100.0%</td><td>1.65%</td></tr>
+            <tr><th scope="row">2</th><td>1,667.8</td><td>2.37×</td><td>118.7%</td><td>4.90%</td></tr>
+            <tr><th scope="row">4</th><td>604.2</td><td>6.55×</td><td>163.8%</td><td>7.70%</td></tr>
+            <tr><th scope="row">8</th><td>368.2</td><td>10.75×</td><td>134.4%</td><td>23.90%</td></tr>
+          </tbody>
+        </table>
+        <p>Going from four processes to eight saved another 236 seconds at the cost of roughly tripling the relative error. The heatmaps show how the learned surface changes. Each panel has its own color scale.</p>
+        <div class="convergence-figures">
+          <figure class="deep-figure">
+            <img src="../../assets/xpinns/rectangular-one-process.png" alt="Predicted solution across the full unit square for one MPI process" width="1200" height="1000" loading="lazy">
+            <figcaption>One process trains a single global network. The stored prediction uses random seed 2.</figcaption>
+          </figure>
+          <figure class="deep-figure">
+            <img src="../../assets/xpinns/rectangular-eight-processes.png" alt="Predicted solution assembled from eight networks on a four-by-two partition" width="1200" height="1000" loading="lazy">
+            <figcaption>Eight processes, seed 2. Dashed lines mark the interfaces between the eight networks.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="shell project-results" aria-labelledby="efficiency-title">
+        <h2 id="efficiency-title">Why efficiency peaks at four processes</h2>
+        <p>Speedup divides the one-process time by the measured time. Efficiency divides that speedup by the number of processes. Speedup continued to rise at eight processes, but doubling the process count from four to eight reduced time by only 39%. Efficiency therefore fell from 163.8% to 134.4%.</p>
+        <p>The one-process model had five hidden layers of width 100. Each four-process subdomain model had three layers of width 70, and each eight-process model had three of width 49. The efficiencies above 100% reflect a comparison in which network size and work per process both change.</p>
+        <div class="convergence-figures">
+          <figure class="deep-figure">
+            <img src="../../assets/xpinns/speedup.png" alt="Measured speedup for one, two, four, and eight processes, with ideal linear scaling as a dashed reference" width="1334" height="738" loading="lazy">
+            <figcaption>CPU speedup relative to one process. The dashed line shows linear scaling.</figcaption>
+          </figure>
+          <figure class="deep-figure">
+            <img src="../../assets/xpinns/efficiency.png" alt="Efficiency peaks at four processes, then falls at eight" width="1345" height="725" loading="lazy">
+            <figcaption>Parallel efficiency as a ratio. The dashed line at 1 corresponds to 100%.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="shell project-results" aria-labelledby="irregular-title">
+        <h2 id="irregular-title">Three processes on a curved domain</h2>
+        <p>The second test uses the exact solution <span class="project-formula">u(x, y) = e<sup>x</sup> + e<sup>y</sup></span>. Two closed interfaces divide the domain into three regions containing 900, 136, and 84 interior points. The global and partitioned runs both used 1,120 points and 10,000 epochs.</p>
+        <p>Reading the bars in the original figure gives about 210 seconds for one process and 120 seconds for three. Relative L2 error increased from 0.191% to 0.327%. The three-process run spent nearly half its time in the category labeled MPI communication.</p>
+        <div class="convergence-figures">
+          <figure class="deep-figure">
+            <img src="../../assets/xpinns/irregular-runtime.png" alt="Stacked bars show about 210 seconds for one process and 120 seconds for three, including the interface communication category" width="1105" height="881" loading="lazy">
+            <figcaption>Elapsed time on the irregular domain. The MPI timer includes the interface-loss computation around the exchanges.</figcaption>
+          </figure>
+          <figure class="deep-figure">
+            <img src="../../assets/xpinns/irregular-pointwise-error.png" alt="Pointwise error field for the three-process XPINN on the curved domain" width="1860" height="1560" loading="lazy">
+            <figcaption>Pointwise error from the three-process model, seed 2. The curves trace the internal interfaces.</figcaption>
+          </figure>
+        </div>
+        <p><small>Source: Minjae Choi, <cite>Parallelization of Physics-Informed Neural Networks using MPI-based Domain Decomposition</cite>, December 19, 2025, pp. 6–7, 10, 12. The opening comparison chart uses the reported rectangular-domain measurements.</small></p>
+      </section>
+    </article>
+  </main>
+  <footer class="research-footer section-dark">
+    <div class="shell"><a href="#top">Back to top ↑</a></div>
+  </footer>
+</body>
+</html>

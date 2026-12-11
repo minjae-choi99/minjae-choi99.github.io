@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1420">
-  <meta name="description" content="Research by Choi Minjae: MPU-PINNs, 3D Poisson FEM, and a physics-informed Thermal Digital Twin.">
+  <meta name="description" content="Research by Choi Minjae on MPU-PINNs, 3D Poisson FEM, thermal inverse problems, and MPI-based XPINNs.">
   <title>Research | Choi Minjae</title>
   <link rel="stylesheet" href="../styles.css">
   <script src="../main.js" defer></script>
@@ -88,6 +88,17 @@
             <p>Reconstruct 20 seconds of heat flow across a plate from ten virtual sensors. Compare how conventional PINNs<sup class="reference-call"><a href="thermal-digital-twin/index.html#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup>, XPINNs<sup class="reference-call"><a href="thermal-digital-twin/index.html#ref-xpinns" aria-label="Reference 2, XPINNs">[2]</a></sup>, and SA-PINNs<sup class="reference-call"><a href="thermal-digital-twin/index.html#ref-sa-pinns" aria-label="Reference 3, SA-PINNs">[3]</a></sup> recover the temperature field and thermal diffusivity.</p>
             <div class="work-tags"><span>Inverse problem</span><span>Thermal simulation</span></div>
             <a class="line-link" href="thermal-digital-twin/index.html">Explore simulation <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="work-item reveal">
+          <a class="work-image" href="xpinns/index.html" aria-label="Explore XPINNs with MPI">
+            <img src="../assets/xpinns/rectangular-eight-processes.png" alt="Poisson solution predicted by eight networks on a four-by-two partition of the unit square" width="1200" height="1000" loading="lazy">
+          </a>
+          <div class="work-copy">
+            <h2>XPINNs with MPI</h2>
+            <p>Four CPU processes trained a Poisson solver 6.55 times faster than one, while relative error rose from 1.65% to 7.70%. See how domain partitioning affects training time and accuracy on two geometries.</p>
+            <div class="work-tags"><span>Domain decomposition</span><span>PyTorch / MPI</span></div>
+            <a class="line-link" href="xpinns/index.html">View scaling results <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
