@@ -38,8 +38,8 @@
           <a class="line-link" href="https://github.com/minjae-choi99/XPINNs" target="_blank" rel="noopener noreferrer">View project on GitHub <span aria-hidden="true">↗</span></a>
         </div>
         <figure class="deep-figure">
-          <img src="../../assets/xpinns/training-time-and-error.png" alt="From one to eight MPI processes, training time falls from 3,959.4 to 368.2 seconds and relative L2 error rises from 1.65% to 23.90%. All four measurements appear in the table below." width="1440" height="810">
-          <figcaption>Unit-square Poisson problem, 30,000 epochs. Each row compares training time and error for the same CPU process count.</figcaption>
+          <img src="../../assets/xpinns/mpi-message-passing.png" alt="Four subdomain networks use MPI message passing before computing their losses and updating their parameters" width="1674" height="790">
+          <figcaption>Each MPI process runs a network on its subdomain and exchanges interface data with its neighbors before updating the network parameters.</figcaption>
         </figure>
       </div>
 
@@ -100,7 +100,38 @@
             <figcaption>Pointwise error from the three-process model, seed 2. The curves trace the internal interfaces.</figcaption>
           </figure>
         </div>
-        <p><small>Source: Minjae Choi, <cite>Parallelization of Physics-Informed Neural Networks using MPI-based Domain Decomposition</cite>, December 19, 2025, pp. 6–7, 10, 12. The opening comparison chart uses the reported rectangular-domain measurements.</small></p>
+        <p><small>Benchmark results from Minjae Choi, <cite>Parallelization of Physics-Informed Neural Networks using MPI-based Domain Decomposition</cite>, December 19, 2025, pp. 6–7, 10, 12.</small></p>
+      </section>
+
+      <section id="references" class="shell project-results" aria-labelledby="xpinns-references-title">
+        <h2 id="xpinns-references-title">References</h2>
+        <ol class="reference-list">
+          <li>
+            A. D. Jagtap and G. E. Karniadakis.
+            <cite><a href="https://doi.org/10.4208/cicp.OA-2020-0164">Extended Physics-Informed Neural Networks (XPINNs): A Generalized Space-Time Domain Decomposition Based Deep Learning Framework for Nonlinear Partial Differential Equations</a></cite>.
+            <i>Communications in Computational Physics</i> 28 (2020), 2002–2041.
+          </li>
+          <li>
+            K. Shukla, A. D. Jagtap, and G. E. Karniadakis.
+            <cite><a href="https://doi.org/10.1016/j.jcp.2021.110683">Parallel physics-informed neural networks via domain decomposition</a></cite>.
+            <i>Journal of Computational Physics</i> 447 (2021), 110683.
+          </li>
+          <li>
+            A. D. Jagtap, E. Kharazmi, and G. E. Karniadakis.
+            <cite><a href="https://doi.org/10.1016/j.cma.2020.113028">Conservative physics-informed neural networks on discrete domains for conservation laws: Applications to forward and inverse problems</a></cite>.
+            <i>Computer Methods in Applied Mechanics and Engineering</i> 365 (2020), 113028.
+          </li>
+          <li>
+            Z. Hu, A. D. Jagtap, G. E. Karniadakis, and K. Kawaguchi.
+            <cite><a href="https://doi.org/10.1137/21M1447039">When Do Extended Physics-Informed Neural Networks (XPINNs) Improve Generalization?</a></cite>
+            <i>SIAM Journal on Scientific Computing</i> 44 (2022), A3158–A3182.
+          </li>
+          <li>
+            V. Dolean, A. Heinlein, S. Mishra, and B. Moseley.
+            <cite><a href="https://doi.org/10.1016/j.cma.2024.117116">Multilevel domain decomposition-based architectures for physics-informed neural networks</a></cite>.
+            <i>Computer Methods in Applied Mechanics and Engineering</i> 429 (2024), 117116.
+          </li>
+        </ol>
       </section>
     </article>
   </main>
