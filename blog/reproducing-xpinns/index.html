@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1420">
+  <meta name="description" content="Reproducing XPINNs with MPI on two Poisson problems and comparing training time with solution accuracy.">
+  <title>Reproducing XPINNs with MPI-based Parallelization | Minjae Choi</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-meter" aria-hidden="true"><span id="scroll-meter-fill"></span></div>
+  <header class="site-header">
+    <div class="shell nav-inner">
+      <a class="brand" href="../../index.html" aria-label="Minjae Choi, home">Minjae Choi</a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="../../about/index.html">About</a>
+        <a href="../../research/index.html">Research</a>
+        <a href="../index.html" aria-current="true">Blog</a>
+        <a href="../../about/index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="about-page section-dark">
+    <article class="shell about-shell" aria-labelledby="post-title">
+      <div class="research-page-nav">
+        <a class="research-back" href="../index.html"><span aria-hidden="true">←</span> All posts</a>
+      </div>
+      <header class="about-heading">
+        <h1 id="post-title">Reproducing XPINNs with MPI-based Parallelization</h1>
+        <p><time datetime="2026-05-15">May 15, 2026</time></p>
+      </header>
+      <section class="about-section" aria-labelledby="implementation-title">
+        <h2 id="implementation-title">Training one network per subdomain</h2>
+        <p>While working on physics-informed neural networks (PINNs), I became interested in the domain decomposition and parallelization strategies proposed for extended PINNs (XPINNs)<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 1, XPINNs">[1]</a>, <a href="#ref-parallel-pinns" aria-label="Reference 2, Parallel PINNs">[2]</a></sup>. I implemented MPI-based domain decomposition and tested XPINNs on two Poisson problems to see how the approach affects training time and solution accuracy.</p>
+        <p>Each MPI process trains a network on its own subdomain. Neighboring processes exchange predictions and PDE residuals along their shared interface, so the local losses can penalize disagreement at the boundary.</p>
+        <figure class="deep-figure blog-figure">
+          <img src="../../assets/xpinns/mpi-message-passing.png" alt="Four subdomain networks exchange messages before computing their losses and updating their parameters" width="1674" height="790">
+          <figcaption>One training step with four subdomain networks. The arrows show MPI exchanges before the local parameter updates.</figcaption>
+        </figure>
+      </section>
+      <section class="about-section" aria-labelledby="scaling-title">
+        <h2 id="scaling-title">Faster training on the unit square</h2>
+        <p>For the rectangular domain, the exact solution was <span class="project-formula">u(x, y) = sin(πx) sin(πy)</span>. Increasing the process count from one to eight reduced training time from 3,959.4 seconds to 368.2 seconds over 30,000 epochs. That was a 10.75× speedup relative to the one-process run. The architecture also changed with the domain partition, as detailed on the project page.</p>
+        <table class="project-table" aria-labelledby="scaling-title">
+          <thead>
+            <tr><th scope="col">MPI processes</th><th scope="col">Time (s)</th><th scope="col">Speedup</th><th scope="col">Relative L2 error</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>3,959.4</td><td>1.00×</td><td>1.65%</td></tr>
+            <tr><th scope="row">2</th><td>1,667.8</td><td>2.37×</td><td>4.90%</td></tr>
+            <tr><th scope="row">4</th><td>604.2</td><td>6.55×</td><td>7.70%</td></tr>
+            <tr><th scope="row">8</th><td>368.2</td><td>10.75×</td><td>23.90%</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="about-section" aria-labelledby="curved-title">
+        <h2 id="curved-title">A second test on an irregular domain</h2>
+        <p>I used <span class="project-formula">u(x, y) = e<sup>x</sup> + e<sup>y</sup></span> as the exact solution. The three-process model recovered the solution with a relative L2 error of 0.327%, up from 0.191% for one process. Total training time fell from about 210 to 120 seconds. The MPI timer, which includes computation of the interface loss, accounted for nearly half of the three-process run.</p>
+      </section>
+      <section class="about-section" aria-labelledby="tradeoff-title">
+        <h2 id="tradeoff-title">What changes as the domain is split further?</h2>
+        <p>Across the rectangular runs, the relative error grew as the process count increased. The parallel PINN study compares the communication costs of XPINNs and conservative PINNs (cPINNs)<sup class="reference-call"><a href="#ref-parallel-pinns" aria-label="Reference 2, Parallel PINNs">[2]</a></sup>. Communication accounts for part of each run’s elapsed time. How strongly the interface losses couple neighboring models, and how those models optimize together, are separate questions I want to investigate.</p>
+        <p>Hu and colleagues describe a related trade-off<sup class="reference-call"><a href="#ref-generalization" aria-label="Reference 3, XPINN generalization">[3]</a></sup>. Dividing the domain can simplify the solution that each network has to learn, while giving each model fewer training points and potentially making it more prone to overfitting.</p>
+        <p>I plan to investigate the balance between scalability and solution accuracy in distributed PINNs. I welcome feedback on these results.</p>
+        <p lang="ko">한국어로도 의견 남겨주셔도 됩니다. 내용 중 잘못된 부분이나 다른 관점이 있다면 편하게 말씀해주시면 감사하겠습니다.</p>
+        <div class="about-links">
+          <a href="../../research/xpinns/index.html">XPINNs project and results</a>
+          <a href="https://www.linkedin.com/pulse/reproducing-xpinns-mpi-based-parallelization-%EB%AF%BC%EC%9E%AC-%EC%B5%9C-mdjrc/">Original LinkedIn article</a>
+        </div>
+      </section>
+      <section class="about-section" aria-labelledby="references-title">
+        <h2 id="references-title">References</h2>
+        <ol class="reference-list">
+          <li id="ref-xpinns">A. D. Jagtap and G. E. Karniadakis. <cite><a href="https://doi.org/10.4208/cicp.OA-2020-0164">Extended Physics-Informed Neural Networks (XPINNs): A Generalized Space-Time Domain Decomposition Based Deep Learning Framework for Nonlinear Partial Differential Equations</a></cite>. <i>Communications in Computational Physics</i> (2020).</li>
+          <li id="ref-parallel-pinns">K. Shukla, A. D. Jagtap, and G. E. Karniadakis. <cite><a href="https://doi.org/10.1016/j.jcp.2021.110683">Parallel physics-informed neural networks via domain decomposition</a></cite>. <i>Journal of Computational Physics</i> (2021).</li>
+          <li id="ref-generalization">Z. Hu, A. D. Jagtap, G. E. Karniadakis, and K. Kawaguchi. <cite><a href="https://doi.org/10.1137/21M1447039">When Do Extended Physics-Informed Neural Networks (XPINNs) Improve Generalization?</a></cite> <i>SIAM Journal on Scientific Computing</i> (2022).</li>
+        </ol>
+      </section>
+    </article>
+  </main>
+  <footer class="research-footer section-dark">
+    <div class="shell"><a href="#top">Back to top ↑</a></div>
+  </footer>
+</body>
+</html>
