@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1420">
-  <meta name="description" content="Research by Choi Minjae on MPU-PINNs, 3D Poisson FEM, thermal inverse problems, and MPI-based XPINNs.">
-  <title>Research | Choi Minjae</title>
-  <link rel="stylesheet" href="../styles.css">
-  <script src="../main.js" defer></script>
+  <meta name="description" content="Research by Choi Minjae on MPU-PINNs, 3D Poisson FEM, thermal inverse problems, and MPI-based XPINNs." data-ko-content="최민재의 MPU-PINNs, 3차원 포아송 유한요소법, 열전도 역문제, MPI 기반 XPINNs 연구를 소개합니다.">
+  <title data-ko="연구 | 최민재">Research | Choi Minjae</title>
+  <link rel="stylesheet" href="../styles.css?v=bilingual">
+  <script src="../main.js?v=bilingual" defer></script>
   <script>
     (() => {
       const movedPages = new Map([
@@ -28,84 +28,85 @@
   </script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-ko="본문으로 바로가기">Skip to content</a>
   <div class="scroll-meter" aria-hidden="true"><span id="scroll-meter-fill"></span></div>
   <header class="site-header">
     <div class="shell nav-inner">
-      <a class="brand" href="../index.html" aria-label="Minjae Choi, home">Minjae Choi</a>
+      <a class="brand" href="../index.html" aria-label="Minjae Choi, home" data-ko-label="최민재 홈" data-ko="최민재">Minjae Choi</a>
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
-      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-        <a href="../about/index.html">About</a>
-        <a href="../research/index.html" aria-current="page">Research</a>
-        <a href="../blog/index.html">Blog</a>
-        <a href="../about/index.html#contact">Contact</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-ko-label="주요 메뉴">
+        <a href="../research/index.html" aria-current="page" data-ko="연구">Research</a>
+        <a href="../blog/index.html" data-ko="블로그">Blog</a>
+        <a href="../about/index.html#contact" data-ko="연락처">Contact</a>
+        <a href="../about/index.html" data-ko="소개">About</a>
       </nav>
+      <button class="language-toggle" type="button" hidden></button>
     </div>
   </header>
 
   <main id="main">
     <section id="work" class="section section-dark work research-work" aria-labelledby="work-title">
       <div class="shell research-intro">
-        <h1 id="work-title" class="display-title">Research<span class="accent">.</span></h1>
-        <p class="section-intro">I develop methods for solving partial differential equations, from coarse-to-fine neural network training to finite element solvers and inverse heat problems.</p>
-        <a class="line-link" href="methods/index.html">Research methods <span aria-hidden="true">↗</span></a>
+        <h1 id="work-title" class="display-title" data-ko="연구{0}">Research<span class="accent">.</span></h1>
+        <p class="section-intro" data-ko="편미분방정식을 푸는 방법을 연구합니다. 학습점을 단계적으로 늘리는 신경망 학습법부터 유한요소 해석과 열전도 역문제까지 다룹니다.">I develop methods for solving partial differential equations, from coarse-to-fine neural network training to finite element solvers and inverse heat problems.</p>
+        <a class="line-link" href="methods/index.html" data-ko="연구 방법 {0}">Research methods <span aria-hidden="true">↗</span></a>
       </div>
       <div class="work-list shell">
         <article class="work-item work-feature reveal">
-          <a class="work-image" href="mpu-pinns/index.html" aria-label="Explore MPU-PINNs">
-            <img src="../assets/mpu-parameter-transfer.jpg" alt="Network parameters pass from a coarse set of collocation points to progressively finer sets" width="3114" height="906" loading="lazy">
-            <span class="image-caption">FIG. 01 / COARSE → FINE COLLOCATION</span>
+          <a class="work-image" href="mpu-pinns/index.html" aria-label="Explore MPU-PINNs" data-ko-label="MPU-PINNs 연구 보기">
+            <img src="../assets/mpu-parameter-transfer.jpg" alt="Network parameters pass from a coarse set of collocation points to progressively finer sets" width="3114" height="906" loading="lazy" data-ko-alt="학습점을 점차 촘촘히 배치하며 이전 단계의 신경망 매개변수를 다음 단계로 전달하는 과정">
+            <span class="image-caption" data-ko="그림 01 / 학습점을 단계적으로 늘리는 과정">FIG. 01 / COARSE → FINE COLLOCATION</span>
           </a>
           <div class="work-copy">
-            <span class="work-number">01 / FEATURED RESEARCH</span>
+            <span class="work-number" data-ko="01 / 주요 연구">01 / FEATURED RESEARCH</span>
             <h2>MPU-PINNs</h2>
-            <p>Train one network across progressively refined collocation sets, carrying its learned parameters to the next level. In the preprint’s 2D Poisson benchmark, training took 51.51 s versus 1,650.98 s for the conventional PINN<sup class="reference-call"><a href="mpu-pinns/index.html#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup>.</p>
-            <div class="work-tags"><span>Physics-informed AI</span><span>Coarse-to-fine training</span></div>
-            <a class="line-link" href="mpu-pinns/index.html">Explore research <span aria-hidden="true">↗</span></a>
+            <p data-ko="하나의 신경망을 학습하면서 점을 점차 촘촘히 배치하고, 학습한 매개변수를 다음 단계로 전달합니다. 사전 공개 논문의 2차원 포아송 실험에서 기존 PINN{0}은 학습에 1,650.98초가 걸렸고 MPU-PINNs는 51.51초가 걸렸습니다.">Train one network across progressively refined collocation sets, carrying its learned parameters to the next level. In the preprint’s 2D Poisson benchmark, training took 51.51 s versus 1,650.98 s for the conventional PINN<sup class="reference-call"><a href="mpu-pinns/index.html#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs" data-ko-label="참고문헌 1, 기존 PINNs">[1]</a></sup>.</p>
+            <div class="work-tags"><span data-ko="물리 기반 AI">Physics-informed AI</span><span data-ko="단계별 학습점 세분화">Coarse-to-fine training</span></div>
+            <a class="line-link" href="mpu-pinns/index.html" data-ko="연구 자세히 보기 {0}">Explore research <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article class="work-item reveal">
-          <a class="work-image" href="3d-poisson-fem/index.html" aria-label="Explore 3D Poisson FEM">
-            <img src="../assets/fem-midplane.png" alt="Exact Poisson solution on the z = 0.5 plane, peaking at the center of the unit cube" width="1053" height="1018" loading="lazy">
-            <span class="image-caption">FIG. 02 / EXACT SOLUTION AT z = 0.5</span>
+          <a class="work-image" href="3d-poisson-fem/index.html" aria-label="Explore 3D Poisson FEM" data-ko-label="3차원 포아송 유한요소법 구현 보기">
+            <img src="../assets/fem-midplane.png" alt="Exact Poisson solution on the z = 0.5 plane, peaking at the center of the unit cube" width="1053" height="1018" loading="lazy" data-ko-alt="단위 정육면체의 중심에서 최댓값을 갖는 z = 0.5 단면의 포아송 방정식 정확해">
+            <span class="image-caption" data-ko="그림 02 / z = 0.5에서의 정확해">FIG. 02 / EXACT SOLUTION AT z = 0.5</span>
           </a>
           <div class="work-copy">
-            <span class="work-number">02 / NUMERICAL SOLVER</span>
-            <h2>3D Poisson FEM</h2>
-            <p>I tested C++ and CUDA finite element solvers against an exact solution on the unit cube. Refining the tetrahedral mesh reveals how quickly the error falls and when the GPU overtakes the CPU.</p>
+            <span class="work-number" data-ko="02 / 수치해석">02 / NUMERICAL SOLVER</span>
+            <h2 data-ko="3차원 포아송 방정식과 유한요소법">3D Poisson FEM</h2>
+            <p data-ko="단위 정육면체에서 C++과 CUDA로 구현한 유한요소 해석 결과를 정확해와 비교했습니다. 사면체 격자를 세분화하면서 오차가 얼마나 빨리 줄고 언제부터 GPU가 CPU보다 빨라지는지 확인했습니다.">I tested C++ and CUDA finite element solvers against an exact solution on the unit cube. Refining the tetrahedral mesh reveals how quickly the error falls and when the GPU overtakes the CPU.</p>
             <div class="work-tags"><span>FEM</span><span>C++ / CUDA</span></div>
-            <a class="line-link" href="3d-poisson-fem/index.html">Explore implementation <span aria-hidden="true">↗</span></a>
+            <a class="line-link" href="3d-poisson-fem/index.html" data-ko="구현 자세히 보기 {0}">Explore implementation <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article class="work-item reveal">
-          <a class="work-image" href="thermal-digital-twin/index.html" aria-label="Explore Thermal Digital Twin">
-            <img src="../assets/thermal-t20.png" alt="FDM reference, PINN estimate, and absolute error in the plate’s temperature rise at 20 seconds" width="1680" height="532" loading="lazy">
-            <span class="image-caption">FIG. 03 / TEMPERATURE FIELD AT 20 S</span>
+          <a class="work-image" href="thermal-digital-twin/index.html" aria-label="Explore Thermal Digital Twin" data-ko-label="열 디지털 트윈 연구 보기">
+            <img src="../assets/thermal-t20.png" alt="FDM reference, PINN estimate, and absolute error in the plate’s temperature rise at 20 seconds" width="1680" height="532" loading="lazy" data-ko-alt="20초 후 평판의 온도 상승분에 대한 유한차분법 기준값, PINN 추정값과 절대 오차">
+            <span class="image-caption" data-ko="그림 03 / 20초 후의 온도장">FIG. 03 / TEMPERATURE FIELD AT 20 S</span>
           </a>
           <div class="work-copy">
-            <span class="work-number">03 / APPLIED PHYSICS AI</span>
-            <h2>Thermal Digital Twin</h2>
-            <p>Reconstruct 20 seconds of heat flow across a plate from ten virtual sensors. Compare how conventional PINNs<sup class="reference-call"><a href="thermal-digital-twin/index.html#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup>, XPINNs<sup class="reference-call"><a href="thermal-digital-twin/index.html#ref-xpinns" aria-label="Reference 2, XPINNs">[2]</a></sup>, and SA-PINNs<sup class="reference-call"><a href="thermal-digital-twin/index.html#ref-sa-pinns" aria-label="Reference 3, SA-PINNs">[3]</a></sup> recover the temperature field and thermal diffusivity.</p>
-            <div class="work-tags"><span>Inverse problem</span><span>Thermal simulation</span></div>
-            <a class="line-link" href="thermal-digital-twin/index.html">Explore simulation <span aria-hidden="true">↗</span></a>
+            <span class="work-number" data-ko="03 / 물리 기반 AI 응용">03 / APPLIED PHYSICS AI</span>
+            <h2 data-ko="열 디지털 트윈">Thermal Digital Twin</h2>
+            <p data-ko="가상 센서 10개로 평판에서 20초 동안 열이 퍼지는 과정을 복원했습니다. 기존 PINNs{0}, XPINNs{1}, SA-PINNs{2}가 온도장과 열확산계수를 얼마나 정확히 추정하는지 비교했습니다.">Reconstruct 20 seconds of heat flow across a plate from ten virtual sensors. Compare how conventional PINNs<sup class="reference-call"><a href="thermal-digital-twin/index.html#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs" data-ko-label="참고문헌 1, 기존 PINNs">[1]</a></sup>, XPINNs<sup class="reference-call"><a href="thermal-digital-twin/index.html#ref-xpinns" aria-label="Reference 2, XPINNs" data-ko-label="참고문헌 2, XPINNs">[2]</a></sup>, and SA-PINNs<sup class="reference-call"><a href="thermal-digital-twin/index.html#ref-sa-pinns" aria-label="Reference 3, SA-PINNs" data-ko-label="참고문헌 3, SA-PINNs">[3]</a></sup> recover the temperature field and thermal diffusivity.</p>
+            <div class="work-tags"><span data-ko="역문제">Inverse problem</span><span data-ko="열 시뮬레이션">Thermal simulation</span></div>
+            <a class="line-link" href="thermal-digital-twin/index.html" data-ko="시뮬레이션 보기 {0}">Explore simulation <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article class="work-item reveal">
-          <a class="work-image" href="xpinns/index.html" aria-label="Explore XPINNs with MPI">
-            <img src="../assets/xpinns/mpi-message-passing.png" alt="Four subdomain networks use MPI message passing before computing their losses and updating their parameters" width="1674" height="790" loading="lazy">
+          <a class="work-image" href="xpinns/index.html" aria-label="Explore XPINNs with MPI" data-ko-label="MPI 기반 XPINNs 연구 보기">
+            <img src="../assets/xpinns/mpi-message-passing.png" alt="Four subdomain networks use MPI message passing before computing their losses and updating their parameters" width="1674" height="790" loading="lazy" data-ko-alt="네 하위 영역의 신경망이 MPI로 메시지를 주고받은 뒤 손실을 계산하고 매개변수를 갱신하는 과정">
           </a>
           <div class="work-copy">
-            <h2>XPINNs with MPI</h2>
-            <p>Four CPU processes trained a Poisson solver 6.55 times faster than one, while relative error rose from 1.65% to 7.70%. See how domain partitioning affects training time and accuracy on two geometries.</p>
-            <div class="work-tags"><span>Domain decomposition</span><span>PyTorch / MPI</span></div>
-            <a class="line-link" href="xpinns/index.html">View scaling results <span aria-hidden="true">↗</span></a>
+            <h2 data-ko="MPI 기반 XPINNs">XPINNs with MPI</h2>
+            <p data-ko="CPU 프로세스를 1개에서 4개로 늘리자 포아송 문제의 학습 속도가 6.55배 빨라졌고 상대 오차는 1.65%에서 7.70%로 커졌습니다. 두 가지 모양의 영역에서 분할이 학습 시간과 정확도에 미치는 영향을 살펴봤습니다.">Four CPU processes trained a Poisson solver 6.55 times faster than one, while relative error rose from 1.65% to 7.70%. See how domain partitioning affects training time and accuracy on two geometries.</p>
+            <div class="work-tags"><span data-ko="영역 분할">Domain decomposition</span><span>PyTorch / MPI</span></div>
+            <a class="line-link" href="xpinns/index.html" data-ko="병렬 성능 보기 {0}">View scaling results <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
     </section>
   </main>
   <footer class="research-footer section-dark">
-    <div class="shell"><a href="#top">Back to top ↑</a></div>
+    <div class="shell"><a href="#top" data-ko="맨 위로 ↑">Back to top ↑</a></div>
   </footer>
 </body>
 </html>

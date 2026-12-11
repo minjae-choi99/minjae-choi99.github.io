@@ -4,69 +4,70 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1420">
-  <meta name="description" content="A tetrahedral finite element solver for the 3D Poisson equation with CPU and CUDA implementations.">
-  <title>3D Poisson FEM | Choi Minjae</title>
-  <link rel="stylesheet" href="../../styles.css">
-  <script src="../../main.js" defer></script>
+  <meta name="description" content="A tetrahedral finite element solver for the 3D Poisson equation with CPU and CUDA implementations." data-ko-content="3차원 포아송 방정식을 사면체 유한요소법으로 푸는 CPU와 CUDA 구현을 소개합니다.">
+  <title data-ko="3차원 포아송 방정식과 유한요소법 | 최민재">3D Poisson FEM | Choi Minjae</title>
+  <link rel="stylesheet" href="../../styles.css?v=bilingual">
+  <script src="../../main.js?v=bilingual" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-ko="본문으로 바로가기">Skip to content</a>
   <div class="scroll-meter" aria-hidden="true"><span id="scroll-meter-fill"></span></div>
   <header class="site-header">
     <div class="shell nav-inner">
-      <a class="brand" href="../../index.html" aria-label="Minjae Choi, home">Minjae Choi</a>
+      <a class="brand" href="../../index.html" aria-label="Minjae Choi, home" data-ko-label="최민재 홈" data-ko="최민재">Minjae Choi</a>
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
-      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-        <a href="../../about/index.html">About</a>
-        <a href="../index.html">Research</a>
-        <a href="../../blog/index.html">Blog</a>
-        <a href="../../about/index.html#contact">Contact</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-ko-label="주요 메뉴">
+        <a href="../index.html" data-ko="연구">Research</a>
+        <a href="../../blog/index.html" data-ko="블로그">Blog</a>
+        <a href="../../about/index.html#contact" data-ko="연락처">Contact</a>
+        <a href="../../about/index.html" data-ko="소개">About</a>
       </nav>
+      <button class="language-toggle" type="button" hidden></button>
     </div>
   </header>
 
   <main id="main">
     <article class="deep-section section-dark" aria-labelledby="project-title">
       <div class="shell research-page-nav">
-        <a class="research-back" href="../index.html"><span aria-hidden="true">←</span> All research projects</a>
+        <a class="research-back" href="../index.html" data-ko="{0} 연구 목록"><span aria-hidden="true">←</span> All research projects</a>
       </div>
       <div class="shell deep-layout">
         <div class="deep-copy reveal">
-          <span class="index">TETRAHEDRAL FINITE ELEMENTS</span>
-          <h1 id="project-title">3D Poisson FEM</h1>
-          <h2>What is this code?</h2>
-          <p>This project solves the three-dimensional Poisson equation using the finite element method (FEM). It provides two implementations of the same problem, one in C++ for the CPU and one in CUDA for the GPU.</p>
-          <h2>Problem Description</h2>
-          <p>On the unit cube Ω = (0, 1)³, the equation is <span class="project-formula">−Δu = 3π² sin(πx) sin(πy) sin(πz)</span>, with <var>u</var> = 0 on all six faces.</p>
-          <p>The exact solution is <span class="project-formula">u(x, y, z) = sin(πx) sin(πy) sin(πz)</span>. Both solvers compare their computed values against it and report the root-mean-square (RMS) and maximum absolute errors at the mesh nodes.</p>
-          <a class="line-link" href="https://github.com/minjae-choi99/FEM_3D_Poisson" target="_blank" rel="noopener noreferrer">View project on GitHub <span aria-hidden="true">↗</span></a>
+          <span class="index" data-ko="사면체 유한요소법">TETRAHEDRAL FINITE ELEMENTS</span>
+          <h1 id="project-title" data-ko="3차원 포아송 방정식과 유한요소법">3D Poisson FEM</h1>
+          <h2 data-ko="어떤 문제를 푸는 코드인가요?">What is this code?</h2>
+          <p data-ko="유한요소법(FEM)으로 3차원 포아송 방정식을 풉니다. 같은 문제를 CPU용 C++ 코드와 GPU용 CUDA 코드로 각각 구현했습니다.">This project solves the three-dimensional Poisson equation using the finite element method (FEM). It provides two implementations of the same problem, one in C++ for the CPU and one in CUDA for the GPU.</p>
+          <h2 data-ko="문제 설정">Problem Description</h2>
+          <p data-ko="단위 정육면체 Ω = (0, 1)³에서 {0}를 풉니다. 여섯 면 모두에 {1} = 0이라는 경계조건을 적용합니다.">On the unit cube Ω = (0, 1)³, the equation is <span class="project-formula">−Δu = 3π² sin(πx) sin(πy) sin(πz)</span>, with <var>u</var> = 0 on all six faces.</p>
+          <p data-ko="정확해는 {0}입니다. 두 프로그램 모두 격자 절점에서 계산값과 정확해를 비교해 평균제곱근(RMS) 오차와 최대 절대 오차를 구합니다.">The exact solution is <span class="project-formula">u(x, y, z) = sin(πx) sin(πy) sin(πz)</span>. Both solvers compare their computed values against it and report the root-mean-square (RMS) and maximum absolute errors at the mesh nodes.</p>
+          <a class="line-link" href="https://github.com/minjae-choi99/FEM_3D_Poisson" target="_blank" rel="noopener noreferrer" data-ko="GitHub에서 프로젝트 보기 {0}">View project on GitHub <span aria-hidden="true">↗</span></a>
         </div>
         <figure class="deep-figure reveal">
-          <img src="../../assets/fem-midplane.png" alt="Exact Poisson solution on the z = 0.5 plane, with a central peak and zero values along the edges" width="1053" height="1018" loading="lazy">
-          <figcaption>The exact solution on the central plane, z = 0.5. It reaches 1 at the center of the cube and vanishes on its boundary.</figcaption>
+          <img src="../../assets/fem-midplane.png" alt="Exact Poisson solution on the z = 0.5 plane, with a central peak and zero values along the edges" width="1053" height="1018" loading="lazy" data-ko-alt="z = 0.5 단면의 중심에서 가장 높고 가장자리에서 0이 되는 포아송 방정식의 정확해">
+          <figcaption data-ko="중앙 단면(z = 0.5)에서의 정확해입니다. 정육면체 중심에서 1이고 경계에서는 0입니다.">The exact solution on the central plane, z = 0.5. It reaches 1 at the center of the cube and vanishes on its boundary.</figcaption>
         </figure>
       </div>
       <section class="shell project-results" aria-labelledby="convergence-title">
-        <h2 id="convergence-title">FEM formulation and convergence</h2>
-        <p>The weak form seeks <var>u</var> such that <span class="project-formula">∫<sub>Ω</sub> ∇u · ∇v dV = ∫<sub>Ω</sub> fv dV</span> for every test function <var>v</var> that vanishes on the boundary. The solvers approximate this problem with continuous, piecewise-linear basis functions on tetrahedra.</p>
-        <p>For a smooth solution on a shape-regular mesh, linear FEM has a continuous L² error of order <var>h</var>². The plots measure the RMS difference at the nodes for <var>n</var> = 8, 16, 32, 64, and 128, where <var>h</var> = 1/<var>n</var>. On the finer meshes, halving the spacing reduces the measured error by about a factor of four, consistent with second-order convergence.</p>
+        <h2 id="convergence-title" data-ko="유한요소 정식화와 수렴성">FEM formulation and convergence</h2>
+        <p data-ko="약형에서는 경계에서 0이 되는 모든 시험함수 {2}에 대해 {1}를 만족하는 {0}를 찾습니다. 두 구현 모두 사면체 위에서 연속인 조각별 선형 기저함수로 해를 근사합니다.">The weak form seeks <var>u</var> such that <span class="project-formula">∫<sub>Ω</sub> ∇u · ∇v dV = ∫<sub>Ω</sub> fv dV</span> for every test function <var>v</var> that vanishes on the boundary. The solvers approximate this problem with continuous, piecewise-linear basis functions on tetrahedra.</p>
+        <p data-ko="해가 매끄럽고 격자 요소의 형상이 정칙이면 선형 유한요소법의 연속 L² 오차는 {0}²에 비례합니다. 그래프는 {1} = 8, 16, 32, 64, 128일 때 절점에서 측정한 RMS 오차를 보여 줍니다. 격자 간격은 {2} = 1/{3}입니다. 격자가 충분히 촘촘해지면 간격을 절반으로 줄일 때 오차가 약 4분의 1로 줄어 2차 수렴 경향을 보입니다.">For a smooth solution on a shape-regular mesh, linear FEM has a continuous L² error of order <var>h</var>². The plots measure the RMS difference at the nodes for <var>n</var> = 8, 16, 32, 64, and 128, where <var>h</var> = 1/<var>n</var>. On the finer meshes, halving the spacing reduces the measured error by about a factor of four, consistent with second-order convergence.</p>
         <div class="convergence-figures">
           <figure class="deep-figure">
-            <img src="../../assets/fem-cpu-convergence.png" alt="CPU nodal RMS error versus mesh resolution, with a dashed second-order reference line" width="1155" height="908" loading="lazy">
-            <figcaption>CPU convergence. The dashed line shows the expected n<sup>−2</sup> trend.</figcaption>
+            <img src="../../assets/fem-cpu-convergence.png" alt="CPU nodal RMS error versus mesh resolution, with a dashed second-order reference line" width="1155" height="908" loading="lazy" data-ko-alt="격자 해상도에 따른 CPU의 절점 RMS 오차와 점선으로 표시한 2차 수렴 기준선">
+            <figcaption data-ko="CPU 수렴 결과입니다. 점선은 이론적으로 예상되는 n{0} 추세입니다.">CPU convergence. The dashed line shows the expected n<sup>−2</sup> trend.</figcaption>
           </figure>
           <figure class="deep-figure">
-            <img src="../../assets/fem-gpu-convergence.png" alt="GPU nodal RMS error approaches the second-order reference as the mesh is refined" width="1155" height="908" loading="lazy">
-            <figcaption>GPU convergence on the same five mesh resolutions.</figcaption>
+            <img src="../../assets/fem-gpu-convergence.png" alt="GPU nodal RMS error approaches the second-order reference as the mesh is refined" width="1155" height="908" loading="lazy" data-ko-alt="격자를 세분화할수록 GPU의 절점 RMS 오차가 2차 수렴 기준선에 가까워지는 그래프">
+            <figcaption data-ko="동일한 다섯 가지 격자 해상도에서 측정한 GPU 수렴 결과입니다.">GPU convergence on the same five mesh resolutions.</figcaption>
           </figure>
         </div>
       </section>
       <section class="shell project-results" aria-labelledby="timing-title">
-        <h2 id="timing-title">CPU and GPU timing on WSL2</h2>
-        <p>The repository reports the median of three end-to-end runs per mesh on WSL2 with an Intel Core i7-11700 and NVIDIA RTX 5060 Ti. Both executables used the same input files and conjugate-gradient tolerance of 10<sup>−10</sup>. The timings include startup and file loading.</p>
+        <h2 id="timing-title" data-ko="WSL2에서 CPU와 GPU 실행 시간 비교">CPU and GPU timing on WSL2</h2>
+        <p data-ko="Intel Core i7-11700과 NVIDIA RTX 5060 Ti를 탑재한 WSL2 환경에서 격자별로 전체 과정을 세 번 실행한 시간의 중앙값입니다. 두 프로그램에 같은 입력 파일과 켤레기울기법 허용 오차 10{0}을 적용했습니다. 프로그램 시작과 파일 로딩 시간도 포함했습니다.">The repository reports the median of three end-to-end runs per mesh on WSL2 with an Intel Core i7-11700 and NVIDIA RTX 5060 Ti. Both executables used the same input files and conjugate-gradient tolerance of 10<sup>−10</sup>. The timings include startup and file loading.</p>
         <table class="project-table" aria-labelledby="timing-title">
           <thead>
-            <tr><th scope="col">Mesh <var>n</var></th><th scope="col">CPU (s)</th><th scope="col">GPU (s)</th><th scope="col">Faster</th></tr>
+            <tr><th scope="col" data-ko="격자 {0}">Mesh <var>n</var></th><th scope="col" data-ko="CPU(초)">CPU (s)</th><th scope="col" data-ko="GPU(초)">GPU (s)</th><th scope="col" data-ko="더 빠른 쪽">Faster</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">16</th><td>0.0262</td><td>0.3109</td><td>CPU · 11.9×</td></tr>
@@ -75,33 +76,33 @@
             <tr><th scope="row">128</th><td>27.4427</td><td>6.1169</td><td>GPU · 4.49×</td></tr>
           </tbody>
         </table>
-        <p>On this machine the CPU finished first at <var>n</var> = 16 and 32, and the GPU finished first at 64 and 128. Both solvers reported the same nodal RMS errors to the printed precision.</p>
+        <p data-ko="이 환경에서는 {0} = 16, 32일 때 CPU가 더 빨랐고 64, 128일 때는 GPU가 더 빨랐습니다. 두 구현의 절점 RMS 오차는 출력된 자릿수까지 일치했습니다.">On this machine the CPU finished first at <var>n</var> = 16 and 32, and the GPU finished first at 64 and 128. Both solvers reported the same nodal RMS errors to the printed precision.</p>
       </section>
       <div class="shell project-notes">
         <section>
-          <h2>File / Code Structure</h2>
-          <p><code>FEM_3D_Poisson_CPU/</code> contains the C++ solver and <code>FEM_3D_Poisson_GPU/</code> contains the CUDA solver. Each has its own source and header directories. Both use the root CMake configuration.</p>
+          <h2 data-ko="파일과 코드 구조">File / Code Structure</h2>
+          <p data-ko="{0}에는 C++ 코드가, {1}에는 CUDA 코드가 있습니다. 각각 소스와 헤더 디렉터리가 따로 있고, 최상위 디렉터리의 CMake 설정을 함께 사용합니다."><code>FEM_3D_Poisson_CPU/</code> contains the C++ solver and <code>FEM_3D_Poisson_GPU/</code> contains the CUDA solver. Each has its own source and header directories. Both use the root CMake configuration.</p>
         </section>
         <section>
-          <h2>Code Flow</h2>
-          <p><code>generate_mesh.py</code> writes node coordinates and tetrahedron indices to <code>Txt_files/Unit_domain/</code>. Run either executable from the repository root with the mesh resolution as its first argument. The solver appends its error to <code>Results/</code>. After runs at two or more resolutions, <code>Compute_convergence.py</code> calculates the rates and plots the errors.</p>
+          <h2 data-ko="실행 흐름">Code Flow</h2>
+          <p data-ko="{0}가 절점 좌표와 사면체 인덱스를 {1}에 저장합니다. 저장소 최상위 디렉터리에서 격자 해상도를 첫 번째 인수로 지정해 두 프로그램 중 하나를 실행하면 오차가 {2}에 누적됩니다. 두 가지 이상의 해상도에서 실행한 뒤 {3}로 수렴률을 계산하고 오차 그래프를 그립니다."><code>generate_mesh.py</code> writes node coordinates and tetrahedron indices to <code>Txt_files/Unit_domain/</code>. Run either executable from the repository root with the mesh resolution as its first argument. The solver appends its error to <code>Results/</code>. After runs at two or more resolutions, <code>Compute_convergence.py</code> calculates the rates and plots the errors.</p>
         </section>
       </div>
       <div class="shell project-notes">
         <section>
-          <h2>Build and run</h2>
-          <p>The build guide covers dependencies, CMake commands for each solver, and a first run on the <var>n</var> = 8 mesh.</p>
-          <a class="line-link" href="https://github.com/minjae-choi99/FEM_3D_Poisson/blob/828fa09c96c2b92ad4f2b228d26ba0890c2a4b6f/BUILD_AND_RUN.md">Build and run instructions <span aria-hidden="true">↗</span></a>
+          <h2 data-ko="빌드와 실행">Build and run</h2>
+          <p data-ko="빌드 가이드에서 필요한 라이브러리, 각 구현의 CMake 명령어, {0} = 8 격자에서 처음 실행하는 방법을 확인할 수 있습니다.">The build guide covers dependencies, CMake commands for each solver, and a first run on the <var>n</var> = 8 mesh.</p>
+          <a class="line-link" href="https://github.com/minjae-choi99/FEM_3D_Poisson/blob/828fa09c96c2b92ad4f2b228d26ba0890c2a4b6f/BUILD_AND_RUN.md" data-ko="빌드 및 실행 가이드 {0}">Build and run instructions <span aria-hidden="true">↗</span></a>
         </section>
         <section>
-          <h2>Changing the equation</h2>
-          <p>The CPU version defines the source term, exact solution, and boundary values in <code>poisson_sin.cpp</code>. The GPU version uses <code>poisson_sin.cuh</code>. Update both definitions to compare the solvers on a different problem.</p>
+          <h2 data-ko="방정식 변경하기">Changing the equation</h2>
+          <p data-ko="CPU 버전은 {0}에, GPU 버전은 {1}에 소스항과 정확해, 경계값을 정의합니다. 다른 문제에서 두 구현을 비교하려면 두 파일의 정의를 함께 수정하세요.">The CPU version defines the source term, exact solution, and boundary values in <code>poisson_sin.cpp</code>. The GPU version uses <code>poisson_sin.cuh</code>. Update both definitions to compare the solvers on a different problem.</p>
         </section>
       </div>
     </article>
   </main>
   <footer class="research-footer section-dark">
-    <div class="shell"><a href="#top">Back to top ↑</a></div>
+    <div class="shell"><a href="#top" data-ko="맨 위로 ↑">Back to top ↑</a></div>
   </footer>
 </body>
 </html>

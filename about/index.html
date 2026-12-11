@@ -4,165 +4,166 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1420">
-  <meta name="description" content="Choi Minjae’s background in mathematics, computational science and engineering, and physics-informed machine learning.">
-  <title>About | Choi Minjae</title>
-  <link rel="stylesheet" href="../styles.css">
-  <script src="../main.js" defer></script>
+  <meta name="description" content="Choi Minjae’s background in mathematics, computational science and engineering, and physics-informed machine learning." data-ko-content="최민재의 수학, 계산과학공학, 물리 기반 머신러닝 연구 이력을 소개합니다.">
+  <title data-ko="소개 | 최민재">About | Choi Minjae</title>
+  <link rel="stylesheet" href="../styles.css?v=bilingual">
+  <script src="../main.js?v=bilingual" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-ko="본문으로 바로가기">Skip to content</a>
   <div class="scroll-meter" aria-hidden="true"><span id="scroll-meter-fill"></span></div>
   <header class="site-header">
     <div class="shell nav-inner">
-      <a class="brand" href="../index.html" aria-label="Minjae Choi, home">Minjae Choi</a>
+      <a class="brand" href="../index.html" aria-label="Minjae Choi, home" data-ko-label="최민재 홈" data-ko="최민재">Minjae Choi</a>
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
-      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-        <a href="../about/index.html" aria-current="page">About</a>
-        <a href="../research/index.html">Research</a>
-        <a href="../blog/index.html">Blog</a>
-        <a href="../about/index.html#contact">Contact</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-ko-label="주요 메뉴">
+        <a href="../research/index.html" data-ko="연구">Research</a>
+        <a href="../blog/index.html" data-ko="블로그">Blog</a>
+        <a href="../about/index.html#contact" data-ko="연락처">Contact</a>
+        <a href="../about/index.html" aria-current="page" data-ko="소개">About</a>
       </nav>
+      <button class="language-toggle" type="button" hidden></button>
     </div>
   </header>
 
   <main id="main" class="about-page section-dark">
     <div class="shell about-shell">
       <header id="about" class="about-heading">
-        <h1>Minjae Choi</h1>
-        <p>Scientific computing and physics-informed machine learning</p>
+        <h1 data-ko="최민재">Minjae Choi</h1>
+        <p data-ko="과학계산과 물리 기반 머신러닝">Scientific computing and physics-informed machine learning</p>
       </header>
 
       <section class="about-section" aria-labelledby="bio-title">
-        <h2 id="bio-title">About</h2>
-        <p>I develop numerical methods and scientific software for solving partial differential equations. My work spans numerical analysis, parallel computing, and physics-informed neural networks.</p>
-        <p>I co-developed MPU-PINNs, a multigrid-inspired strategy for reducing PINN training costs. I also build finite element solvers and use physics-informed models to reconstruct temperature fields from sparse observations.</p>
+        <h2 id="bio-title" data-ko="소개">About</h2>
+        <p data-ko="편미분방정식을 풀기 위한 수치 기법과 과학계산 소프트웨어를 개발합니다. 수치해석과 병렬 컴퓨팅, 물리 정보 신경망(PINNs)을 연구합니다.">I develop numerical methods and scientific software for solving partial differential equations. My work spans numerical analysis, parallel computing, and physics-informed neural networks.</p>
+        <p data-ko="다중격자법에서 아이디어를 얻어 PINN의 학습 비용을 줄이는 MPU-PINNs를 공동 개발했습니다. 유한요소법으로 방정식을 푸는 프로그램을 만들고, 물리 기반 모델로 소수의 관측값에서 온도장을 복원하는 연구도 합니다.">I co-developed MPU-PINNs, a multigrid-inspired strategy for reducing PINN training costs. I also build finite element solvers and use physics-informed models to reconstruct temperature fields from sparse observations.</p>
       </section>
 
       <section class="about-section" aria-labelledby="education-title">
-        <h2 id="education-title">Education</h2>
+        <h2 id="education-title" data-ko="학력">Education</h2>
         <ul class="about-records">
           <li>
-            <h3>Yonsei University</h3>
-            <p>M.S. program in Computational Science and Engineering</p>
-            <p class="about-meta">Started <time datetime="2024-03">March 2024</time></p>
+            <h3 data-ko="연세대학교">Yonsei University</h3>
+            <p data-ko="계산과학공학 석사과정">M.S. program in Computational Science and Engineering</p>
+            <p class="about-meta" data-ko="{0} 입학">Started <time datetime="2024-03" data-ko="2024년 3월">March 2024</time></p>
           </li>
           <li>
-            <h3>Kyonggi University</h3>
-            <p>B.S. in Mathematics, minor in Education</p>
-            <p class="about-meta"><time datetime="2018-03">March 2018</time>–<time datetime="2024-02">February 2024</time></p>
+            <h3 data-ko="경기대학교">Kyonggi University</h3>
+            <p data-ko="수학과 학사 · 교육학 부전공">B.S. in Mathematics, minor in Education</p>
+            <p class="about-meta"><time datetime="2018-03" data-ko="2018년 3월">March 2018</time>–<time datetime="2024-02" data-ko="2024년 2월">February 2024</time></p>
           </li>
         </ul>
       </section>
 
       <section class="about-section" aria-labelledby="publication-title">
-        <h2 id="publication-title">Publication</h2>
+        <h2 id="publication-title" data-ko="논문">Publication</h2>
         <h3>A new strategy for physics-informed neural networks based on hierarchical collocation point refinement</h3>
         <p>Minjae Choi, Dukhwan Shin, Youngsoo Yang, Eunjung Lee</p>
-        <p class="about-meta">arXiv preprint, 2026</p>
+        <p class="about-meta" data-ko="arXiv 사전 공개 논문, 2026년">arXiv preprint, 2026</p>
         <div class="about-links">
-          <a href="https://arxiv.org/abs/2607.14665" target="_blank" rel="noopener noreferrer">Read paper <span aria-hidden="true">↗</span></a>
-          <a href="../research/mpu-pinns/index.html">Explore MPU-PINNs <span aria-hidden="true">↗</span></a>
+          <a href="https://arxiv.org/abs/2607.14665" target="_blank" rel="noopener noreferrer" data-ko="논문 읽기 {0}">Read paper <span aria-hidden="true">↗</span></a>
+          <a href="../research/mpu-pinns/index.html" data-ko="MPU-PINNs 연구 보기 {0}">Explore MPU-PINNs <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
       <section class="about-section" aria-labelledby="presentations-title">
-        <h2 id="presentations-title">Research presentations</h2>
+        <h2 id="presentations-title" data-ko="연구 발표">Research presentations</h2>
         <ul class="about-records">
           <li>
-            <h3>KSIAM Spring Conference</h3>
-            <p class="about-meta">Poster presentation · <time datetime="2026-05-16">May 16, 2026</time></p>
+            <h3 data-ko="한국산업응용수학회(KSIAM) 봄 학술대회">KSIAM Spring Conference</h3>
+            <p class="about-meta" data-ko="포스터 발표 · {0}">Poster presentation · <time datetime="2026-05-16" data-ko="2026년 5월 16일">May 16, 2026</time></p>
             <p><cite>A New Strategy for Physics-Informed Neural Networks (PINNs) via Multi-Level Structure</cite></p>
-            <p>I showed how the multigrid-inspired strategy behind MPU-PINNs uses progressively finer sets of training points to speed up convergence. I presented results from several benchmark PDEs and discussed possible improvements with attendees.</p>
+            <p data-ko="MPU-PINNs가 다중격자법의 아이디어를 활용해 학습점을 점차 촘촘히 배치하면서 수렴 속도를 높이는 과정을 소개했습니다. 여러 편미분방정식에 대한 실험 결과를 발표하고 참가자들과 개선 방향을 논의했습니다.">I showed how the multigrid-inspired strategy behind MPU-PINNs uses progressively finer sets of training points to speed up convergence. I presented results from several benchmark PDEs and discussed possible improvements with attendees.</p>
           </li>
           <li>
-            <h3>Graduate research exchange in Mongolia</h3>
-            <p class="about-meta">Research talk and discussion · <time datetime="2025-06">June 2025</time></p>
+            <h3 data-ko="몽골 대학원 연구 교류">Graduate research exchange in Mongolia</h3>
+            <p class="about-meta" data-ko="연구 발표 및 토론 · {0}">Research talk and discussion · <time datetime="2025-06" data-ko="2025년 6월">June 2025</time></p>
             <p><cite>A New Strategy for Physics-Informed Neural Networks (PINNs) via Multi-Level Structure</cite></p>
-            <p>I introduced the idea behind MPU-PINNs and explained why we wanted to train PINNs in stages. Questions from the host lab prompted me to revisit our research goals and the reasoning behind the multilevel approach.</p>
+            <p data-ko="MPU-PINNs의 핵심 아이디어와 PINNs를 단계별로 학습하려는 이유를 설명했습니다. 현지 연구실에서 받은 질문을 계기로 연구 목표와 다단계 학습의 근거를 다시 검토했습니다.">I introduced the idea behind MPU-PINNs and explained why we wanted to train PINNs in stages. Questions from the host lab prompted me to revisit our research goals and the reasoning behind the multilevel approach.</p>
           </li>
         </ul>
       </section>
 
       <section class="about-section" aria-labelledby="experience-title">
-        <h2 id="experience-title">Experience</h2>
+        <h2 id="experience-title" data-ko="경험">Experience</h2>
         <ul class="about-records">
           <li>
-            <h3>Samsung Software·AI Academy for Youth (SSAFY)</h3>
-            <p>Embedded Track, 16th</p>
-            <p class="about-meta"><time datetime="2026-07-07">July 7, 2026</time> – <time datetime="2027-06-30">June 30, 2027</time> (expected completion)</p>
-            <p>I study data structures, algorithms, embedded software, and AI. I practice implementing algorithms in C and C++ and work with peers from other disciplines to solve software development problems.</p>
+            <h3 data-ko="삼성청년 SW·AI 아카데미(SSAFY)">Samsung Software·AI Academy for Youth (SSAFY)</h3>
+            <p data-ko="16기 임베디드 트랙">Embedded Track, 16th</p>
+            <p class="about-meta" data-ko="{0} – {1} 수료 예정"><time datetime="2026-07-07" data-ko="2026년 7월 7일">July 7, 2026</time> – <time datetime="2027-06-30" data-ko="2027년 6월 30일">June 30, 2027</time> (expected completion)</p>
+            <p data-ko="자료구조, 알고리즘, 임베디드 소프트웨어와 AI를 공부합니다. C와 C++로 알고리즘을 구현하고 다양한 전공의 동료들과 소프트웨어 개발 문제를 해결합니다.">I study data structures, algorithms, embedded software, and AI. I practice implementing algorithms in C and C++ and work with peers from other disciplines to solve software development problems.</p>
           </li>
           <li>
-            <h3>Parking demand forecasting in Osan</h3>
-            <p class="about-meta">Korea Data Agency training program, <time datetime="2023-06">June</time>–<time datetime="2023-09">September 2023</time></p>
-            <p>Analyzed municipal parking data, built an XGBoost demand forecast in Python, and visualized the results with Plotly.</p>
+            <h3 data-ko="오산시 주차 수요 예측">Parking demand forecasting in Osan</h3>
+            <p class="about-meta" data-ko="한국데이터산업진흥원 교육 과정 · {0}–{1}">Korea Data Agency training program, <time datetime="2023-06" data-ko="2023년 6월">June</time>–<time datetime="2023-09" data-ko="9월">September 2023</time></p>
+            <p data-ko="오산시 주차 데이터를 분석하고 Python과 XGBoost로 주차 수요를 예측한 뒤, Plotly로 결과를 시각화했습니다.">Analyzed municipal parking data, built an XGBoost demand forecast in Python, and visualized the results with Plotly.</p>
           </li>
           <li>
-            <h3>Volunteer mathematics tutor</h3>
-            <p class="about-meta"><time datetime="2022-08">August</time>–<time datetime="2022-12">December 2022</time></p>
-            <p>Tutored elementary and middle school students at a community children’s center.</p>
+            <h3 data-ko="수학 학습 지도 봉사">Volunteer mathematics tutor</h3>
+            <p class="about-meta"><time datetime="2022-08" data-ko="2022년 8월">August</time>–<time datetime="2022-12" data-ko="12월">December 2022</time></p>
+            <p data-ko="지역아동센터에서 초등학생과 중학생에게 수학을 가르쳤습니다.">Tutored elementary and middle school students at a community children’s center.</p>
           </li>
         </ul>
       </section>
 
       <section class="about-section" aria-labelledby="scholarship-title">
-        <h2 id="scholarship-title">Scholarship</h2>
+        <h2 id="scholarship-title" data-ko="장학금">Scholarship</h2>
         <dl class="scholarship-list">
           <div>
-            <dt>KGU Recommendation Scholarship</dt>
+            <dt data-ko="경기대학교 추천 장학금">KGU Recommendation Scholarship</dt>
             <dd>2018-1</dd>
           </div>
           <div>
-            <dt>Merit Scholarship (7 semesters)</dt>
+            <dt data-ko="성적우수 장학금(7학기)">Merit Scholarship (7 semesters)</dt>
             <dd>2018-2, 2019-1, 2019-2, 2020-1, 2022-2, 2023-1, 2023-2</dd>
           </div>
         </dl>
       </section>
 
       <section class="about-section" aria-labelledby="award-title">
-        <h2 id="award-title">Award</h2>
+        <h2 id="award-title" data-ko="수상">Award</h2>
         <ul class="dated-list">
           <li>
             <time datetime="2024-02">2024.02</time>
             <div>
-              <h3>Kyonggi University’s <span lang="ko">眞</span> Award for Academic Excellence</h3>
-              <p>I received this award for sustained academic excellence throughout my undergraduate studies and for graduating first in my class in the Department of Mathematics.</p>
+              <h3 data-ko="경기대학교 {0} 성적우수상">Kyonggi University’s <span lang="ko">眞</span> Award for Academic Excellence</h3>
+              <p data-ko="학부 재학 중 꾸준히 우수한 성적을 거두고 수학과를 수석으로 졸업해 이 상을 받았습니다.">I received this award for sustained academic excellence throughout my undergraduate studies and for graduating first in my class in the Department of Mathematics.</p>
             </div>
           </li>
         </ul>
       </section>
 
       <section class="about-section" aria-labelledby="certification-title">
-        <h2 id="certification-title">Certification</h2>
+        <h2 id="certification-title" data-ko="자격증">Certification</h2>
         <ul class="dated-list">
-          <li><time datetime="2022-08">2022.08</time><span>Korean History Proficiency Test, Level 1</span></li>
-          <li><time datetime="2024-03">2024.03</time><span>Secondary School Teaching Certificate in Mathematics, Level II</span></li>
-          <li><time datetime="2026-08">2026.08</time><span>Advanced Data Analytics Semi-Professional (ADsP)</span></li>
+          <li><time datetime="2022-08">2022.08</time><span data-ko="한국사능력검정시험 1급">Korean History Proficiency Test, Level 1</span></li>
+          <li><time datetime="2024-03">2024.03</time><span data-ko="중등학교 정교사(2급) 수학">Secondary School Teaching Certificate in Mathematics, Level II</span></li>
+          <li><time datetime="2026-08">2026.08</time><span data-ko="데이터분석 준전문가(ADsP)">Advanced Data Analytics Semi-Professional (ADsP)</span></li>
         </ul>
       </section>
 
       <section class="about-section" aria-labelledby="language-title">
-        <h2 id="language-title">Language Skills</h2>
+        <h2 id="language-title" data-ko="어학">Language Skills</h2>
         <ul class="dated-list">
-          <li><time datetime="2026-02">2026.02</time><span>OPIc English, Intermediate Mid 2 (IM2)</span></li>
+          <li><time datetime="2026-02">2026.02</time><span data-ko="OPIc 영어 IM2">OPIc English, Intermediate Mid 2 (IM2)</span></li>
         </ul>
       </section>
 
       <section class="about-section" aria-labelledby="skills-title">
-        <h2 id="skills-title">Technical skills</h2>
-        <p>Python, MATLAB, C++, PyTorch, and CUDA</p>
+        <h2 id="skills-title" data-ko="기술">Technical skills</h2>
+        <p data-ko="Python, MATLAB, C++, PyTorch, CUDA">Python, MATLAB, C++, PyTorch, and CUDA</p>
       </section>
 
       <section id="contact" class="about-section" aria-labelledby="contact-title">
-        <h2 id="contact-title">Contact</h2>
+        <h2 id="contact-title" data-ko="연락처">Contact</h2>
         <div class="about-links">
-          <a href="https://github.com/minjae-choi99" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/minjae-choi99" target="_blank" rel="noopener noreferrer" data-ko="GitHub 프로필 {0}">GitHub profile <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
       <footer class="about-footer">
-        <span>© 2026 Minjae Choi</span>
-        <a href="#top">Back to top ↑</a>
+        <span data-ko="© 2026 최민재">© 2026 Minjae Choi</span>
+        <a href="#top" data-ko="맨 위로 ↑">Back to top ↑</a>
       </footer>
     </div>
   </main>

@@ -4,51 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1420">
-  <meta name="description" content="Training time, parallel efficiency, and solution error for MPI-based XPINNs on rectangular and irregular Poisson domains.">
-  <title>XPINNs with MPI | Choi Minjae</title>
-  <link rel="stylesheet" href="../../styles.css">
-  <script src="../../main.js" defer></script>
+  <meta name="description" content="Training time, parallel efficiency, and solution error for MPI-based XPINNs on rectangular and irregular Poisson domains." data-ko-content="직사각형과 불규칙한 영역에서 MPI 기반 XPINNs로 포아송 문제를 풀고 학습 시간, 병렬 효율과 해의 오차를 비교했습니다.">
+  <title data-ko="MPI 기반 XPINNs | 최민재">XPINNs with MPI | Choi Minjae</title>
+  <link rel="stylesheet" href="../../styles.css?v=bilingual">
+  <script src="../../main.js?v=bilingual" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-ko="본문으로 바로가기">Skip to content</a>
   <div class="scroll-meter" aria-hidden="true"><span id="scroll-meter-fill"></span></div>
   <header class="site-header">
     <div class="shell nav-inner">
-      <a class="brand" href="../../index.html" aria-label="Minjae Choi, home">Minjae Choi</a>
+      <a class="brand" href="../../index.html" aria-label="Minjae Choi, home" data-ko-label="최민재 홈" data-ko="최민재">Minjae Choi</a>
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
-      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-        <a href="../../about/index.html">About</a>
-        <a href="../index.html">Research</a>
-        <a href="../../blog/index.html">Blog</a>
-        <a href="../../about/index.html#contact">Contact</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-ko-label="주요 메뉴">
+        <a href="../index.html" data-ko="연구">Research</a>
+        <a href="../../blog/index.html" data-ko="블로그">Blog</a>
+        <a href="../../about/index.html#contact" data-ko="연락처">Contact</a>
+        <a href="../../about/index.html" data-ko="소개">About</a>
       </nav>
+      <button class="language-toggle" type="button" hidden></button>
     </div>
   </header>
 
   <main id="main">
     <article class="deep-section section-dark" aria-labelledby="project-title">
       <div class="shell research-page-nav">
-        <a class="research-back" href="../index.html"><span aria-hidden="true">←</span> All research projects</a>
+        <a class="research-back" href="../index.html" data-ko="{0} 연구 목록"><span aria-hidden="true">←</span> All research projects</a>
       </div>
       <div class="shell deep-layout">
         <div class="deep-copy">
-          <h1 id="project-title">XPINNs with MPI</h1>
-          <p>How much training time can a physics-informed neural network save by splitting the domain, and how accurately does it still solve the equation?</p>
-          <p>I assigned one network to each MPI process and tested the predictions against two exact Poisson solutions. On the unit square, four processes finished in about 10 minutes versus 66 minutes for one. Relative L2 error rose from 1.65% to 7.70%.</p>
-          <a class="line-link" href="https://github.com/minjae-choi99/XPINNs" target="_blank" rel="noopener noreferrer">View project on GitHub <span aria-hidden="true">↗</span></a>
+          <h1 id="project-title" data-ko="MPI 기반 XPINNs">XPINNs with MPI</h1>
+          <p data-ko="물리 정보 신경망의 학습 영역을 나누면 시간을 얼마나 줄일 수 있을까요? 그때 구한 해는 얼마나 정확할까요?">How much training time can a physics-informed neural network save by splitting the domain, and how accurately does it still solve the equation?</p>
+          <p data-ko="각 MPI 프로세스에 신경망 하나를 배정하고 두 가지 포아송 문제의 정확해와 예측값을 비교했습니다. 단위 정사각형에서 프로세스를 1개에서 4개로 늘리자 학습 시간은 약 66분에서 10분으로 줄고 상대 L² 오차는 1.65%에서 7.70%로 늘었습니다.">I assigned one network to each MPI process and tested the predictions against two exact Poisson solutions. On the unit square, four processes finished in about 10 minutes versus 66 minutes for one. Relative L2 error rose from 1.65% to 7.70%.</p>
+          <a class="line-link" href="https://github.com/minjae-choi99/XPINNs" target="_blank" rel="noopener noreferrer" data-ko="GitHub에서 프로젝트 보기 {0}">View project on GitHub <span aria-hidden="true">↗</span></a>
         </div>
         <figure class="deep-figure">
-          <img src="../../assets/xpinns/mpi-message-passing.png" alt="Four subdomain networks use MPI message passing before computing their losses and updating their parameters" width="1674" height="790">
-          <figcaption>Each MPI process runs a network on its subdomain and exchanges interface data with its neighbors before updating the network parameters.</figcaption>
+          <img src="../../assets/xpinns/mpi-message-passing.png" alt="Four subdomain networks use MPI message passing before computing their losses and updating their parameters" width="1674" height="790" data-ko-alt="네 하위 영역의 신경망이 MPI로 메시지를 주고받은 뒤 손실을 계산하고 매개변수를 갱신하는 과정">
+          <figcaption data-ko="각 MPI 프로세스는 담당 영역의 신경망을 실행하고 이웃한 프로세스와 경계면 데이터를 교환한 뒤 신경망 매개변수를 갱신합니다.">Each MPI process runs a network on its subdomain and exchanges interface data with its neighbors before updating the network parameters.</figcaption>
         </figure>
       </div>
 
       <section class="shell project-results" aria-labelledby="rectangular-title">
-        <h2 id="rectangular-title">Scaling on the unit square</h2>
-        <p>The exact solution, <span class="project-formula">u(x, y) = sin(πx) sin(πy)</span>, vanishes on the boundary and peaks at the center. A single PINN learns that surface over the entire square. In the partitioned runs, each network learns its own region. Neighboring networks exchange predictions and PDE residuals at their shared edge every epoch.</p>
+        <h2 id="rectangular-title" data-ko="단위 정사각형에서의 병렬 성능">Scaling on the unit square</h2>
+        <p data-ko="정확해 {0}는 경계에서 0이고 중심에서 최댓값을 갖습니다. 단일 PINN은 정사각형 전체에 걸쳐 이 곡면을 학습합니다. 영역을 나누면 각 신경망은 자신이 맡은 영역을 학습합니다. 이웃한 신경망끼리는 매 에폭마다 공통 경계에서 예측값과 편미분방정식의 잔차를 교환합니다.">The exact solution, <span class="project-formula">u(x, y) = sin(πx) sin(πy)</span>, vanishes on the boundary and peaks at the center. A single PINN learns that surface over the entire square. In the partitioned runs, each network learns its own region. Neighboring networks exchange predictions and PDE residuals at their shared edge every epoch.</p>
         <table class="project-table mpi-scaling-table" aria-labelledby="rectangular-title">
           <thead>
-            <tr><th scope="col">MPI processes</th><th scope="col">Time (s)</th><th scope="col">Speedup</th><th scope="col">Efficiency</th><th scope="col">Relative L2 error</th></tr>
+            <tr><th scope="col" data-ko="MPI 프로세스 수">MPI processes</th><th scope="col" data-ko="시간(초)">Time (s)</th><th scope="col" data-ko="속도 향상">Speedup</th><th scope="col" data-ko="효율">Efficiency</th><th scope="col" data-ko="상대 L² 오차">Relative L2 error</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">1</th><td>3,959.4</td><td>1.00×</td><td>100.0%</td><td>1.65%</td></tr>
@@ -57,54 +58,54 @@
             <tr><th scope="row">8</th><td>368.2</td><td>10.75×</td><td>134.4%</td><td>23.90%</td></tr>
           </tbody>
         </table>
-        <p>Going from four processes to eight saved another 236 seconds at the cost of roughly tripling the relative error. The heatmaps show how the learned surface changes. Each panel has its own color scale.</p>
+        <p data-ko="프로세스를 4개에서 8개로 늘리자 학습 시간이 236초 더 줄었고 상대 오차는 약 3배로 커졌습니다. 아래 그림은 학습한 곡면의 변화를 보여 줍니다. 각 그림의 색상 눈금은 서로 다릅니다.">Going from four processes to eight saved another 236 seconds at the cost of roughly tripling the relative error. The heatmaps show how the learned surface changes. Each panel has its own color scale.</p>
         <div class="convergence-figures">
           <figure class="deep-figure">
-            <img src="../../assets/xpinns/rectangular-one-process.png" alt="Predicted solution across the full unit square for one MPI process" width="1200" height="1000" loading="lazy">
-            <figcaption>One process trains a single global network. The stored prediction uses random seed 2.</figcaption>
+            <img src="../../assets/xpinns/rectangular-one-process.png" alt="Predicted solution across the full unit square for one MPI process" width="1200" height="1000" loading="lazy" data-ko-alt="MPI 프로세스 1개로 예측한 단위 정사각형 전체의 해">
+            <figcaption data-ko="프로세스 1개가 전체 영역에서 신경망 하나를 학습합니다. 그림의 예측값은 난수 시드 2로 얻었습니다.">One process trains a single global network. The stored prediction uses random seed 2.</figcaption>
           </figure>
           <figure class="deep-figure">
-            <img src="../../assets/xpinns/rectangular-eight-processes.png" alt="Predicted solution assembled from eight networks on a four-by-two partition" width="1200" height="1000" loading="lazy">
-            <figcaption>Eight processes, seed 2. Dashed lines mark the interfaces between the eight networks.</figcaption>
+            <img src="../../assets/xpinns/rectangular-eight-processes.png" alt="Predicted solution assembled from eight networks on a four-by-two partition" width="1200" height="1000" loading="lazy" data-ko-alt="4 × 2로 나눈 영역에서 여덟 신경망의 예측을 합친 해">
+            <figcaption data-ko="프로세스 8개와 난수 시드 2를 사용한 결과입니다. 점선은 신경망이 담당하는 여덟 영역 사이의 경계입니다.">Eight processes, seed 2. Dashed lines mark the interfaces between the eight networks.</figcaption>
           </figure>
         </div>
       </section>
 
       <section class="shell project-results" aria-labelledby="efficiency-title">
-        <h2 id="efficiency-title">Why efficiency peaks at four processes</h2>
-        <p>Speedup divides the one-process time by the measured time. Efficiency divides that speedup by the number of processes. Speedup continued to rise at eight processes, but doubling the process count from four to eight reduced time by only 39%. Efficiency therefore fell from 163.8% to 134.4%.</p>
-        <p>The one-process model had five hidden layers of width 100. Each four-process subdomain model had three layers of width 70, and each eight-process model had three of width 49. The efficiencies above 100% reflect a comparison in which network size and work per process both change.</p>
+        <h2 id="efficiency-title" data-ko="프로세스가 4개일 때 효율이 가장 높은 이유">Why efficiency peaks at four processes</h2>
+        <p data-ko="속도 향상 배수는 단일 프로세스의 실행 시간을 각 실험의 실행 시간으로 나눈 값입니다. 이를 프로세스 수로 나누면 병렬 효율을 얻습니다. 프로세스 8개에서도 속도는 더 빨라졌지만, 4개에서 8개로 두 배 늘렸을 때 시간은 39%만 줄었습니다. 그 결과 효율은 163.8%에서 134.4%로 낮아졌습니다.">Speedup divides the one-process time by the measured time. Efficiency divides that speedup by the number of processes. Speedup continued to rise at eight processes, but doubling the process count from four to eight reduced time by only 39%. Efficiency therefore fell from 163.8% to 134.4%.</p>
+        <p data-ko="단일 프로세스 모델은 뉴런 100개씩으로 구성된 은닉층 5개를 사용했습니다. 프로세스 4개일 때는 영역마다 뉴런 70개씩인 은닉층 3개를, 8개일 때는 뉴런 49개씩인 은닉층 3개를 사용했습니다. 효율이 100%를 넘는 이유는 비교 과정에서 신경망 크기와 프로세스별 계산량이 모두 달라지기 때문입니다.">The one-process model had five hidden layers of width 100. Each four-process subdomain model had three layers of width 70, and each eight-process model had three of width 49. The efficiencies above 100% reflect a comparison in which network size and work per process both change.</p>
         <div class="convergence-figures">
           <figure class="deep-figure">
-            <img src="../../assets/xpinns/speedup.png" alt="Measured speedup for one, two, four, and eight processes, with ideal linear scaling as a dashed reference" width="1334" height="738" loading="lazy">
-            <figcaption>CPU speedup relative to one process. The dashed line shows linear scaling.</figcaption>
+            <img src="../../assets/xpinns/speedup.png" alt="Measured speedup for one, two, four, and eight processes, with ideal linear scaling as a dashed reference" width="1334" height="738" loading="lazy" data-ko-alt="프로세스 1, 2, 4, 8개에서 측정한 속도 향상 배수와 이상적인 선형 증가를 나타낸 점선">
+            <figcaption data-ko="단일 프로세스 대비 CPU 속도 향상 배수입니다. 점선은 프로세스 수에 비례해 속도가 증가하는 경우입니다.">CPU speedup relative to one process. The dashed line shows linear scaling.</figcaption>
           </figure>
           <figure class="deep-figure">
-            <img src="../../assets/xpinns/efficiency.png" alt="Efficiency peaks at four processes, then falls at eight" width="1345" height="725" loading="lazy">
-            <figcaption>Parallel efficiency as a ratio. The dashed line at 1 corresponds to 100%.</figcaption>
+            <img src="../../assets/xpinns/efficiency.png" alt="Efficiency peaks at four processes, then falls at eight" width="1345" height="725" loading="lazy" data-ko-alt="프로세스 4개에서 최대가 되고 8개에서 감소하는 병렬 효율">
+            <figcaption data-ko="병렬 효율을 비율로 표시했습니다. 값이 1인 점선은 효율 100%에 해당합니다.">Parallel efficiency as a ratio. The dashed line at 1 corresponds to 100%.</figcaption>
           </figure>
         </div>
       </section>
 
       <section class="shell project-results" aria-labelledby="irregular-title">
-        <h2 id="irregular-title">Three processes on a curved domain</h2>
-        <p>The second test uses the exact solution <span class="project-formula">u(x, y) = e<sup>x</sup> + e<sup>y</sup></span>. Two closed interfaces divide the domain into three regions containing 900, 136, and 84 interior points. The global and partitioned runs both used 1,120 points and 10,000 epochs.</p>
-        <p>Reading the bars in the original figure gives about 210 seconds for one process and 120 seconds for three. Relative L2 error increased from 0.191% to 0.327%. The three-process run spent nearly half its time in the category labeled MPI communication.</p>
+        <h2 id="irregular-title" data-ko="곡선 경계 영역에서 프로세스 3개로 실험하기">Three processes on a curved domain</h2>
+        <p data-ko="두 번째 실험의 정확해는 {0}입니다. 닫힌 곡선 두 개로 영역을 셋으로 나눴으며 각 영역의 내부점 수는 900개, 136개, 84개입니다. 전체 영역과 분할 영역 실험 모두 1,120개 점에서 10,000에폭을 학습했습니다.">The second test uses the exact solution <span class="project-formula">u(x, y) = e<sup>x</sup> + e<sup>y</sup></span>. Two closed interfaces divide the domain into three regions containing 900, 136, and 84 interior points. The global and partitioned runs both used 1,120 points and 10,000 epochs.</p>
+        <p data-ko="원본 그래프의 막대 높이로 읽은 실행 시간은 프로세스 1개에서 약 210초, 3개에서 약 120초입니다. 상대 L² 오차는 0.191%에서 0.327%로 늘었습니다. 프로세스 3개에서는 MPI 통신으로 표시된 항목이 전체 시간의 절반 가까이를 차지했습니다.">Reading the bars in the original figure gives about 210 seconds for one process and 120 seconds for three. Relative L2 error increased from 0.191% to 0.327%. The three-process run spent nearly half its time in the category labeled MPI communication.</p>
         <div class="convergence-figures">
           <figure class="deep-figure">
-            <img src="../../assets/xpinns/irregular-runtime.png" alt="Stacked bars show about 210 seconds for one process and 120 seconds for three, including the interface communication category" width="1105" height="881" loading="lazy">
-            <figcaption>Elapsed time on the irregular domain. The MPI timer includes the interface-loss computation around the exchanges.</figcaption>
+            <img src="../../assets/xpinns/irregular-runtime.png" alt="Stacked bars show about 210 seconds for one process and 120 seconds for three, including the interface communication category" width="1105" height="881" loading="lazy" data-ko-alt="경계면 통신을 포함해 프로세스 1개에서 약 210초, 3개에서 약 120초가 걸린 누적 막대그래프">
+            <figcaption data-ko="불규칙한 영역에서의 실행 시간입니다. MPI 측정 시간에는 데이터 교환 전후의 경계면 손실 계산이 포함됩니다.">Elapsed time on the irregular domain. The MPI timer includes the interface-loss computation around the exchanges.</figcaption>
           </figure>
           <figure class="deep-figure">
-            <img src="../../assets/xpinns/irregular-pointwise-error.png" alt="Pointwise error field for the three-process XPINN on the curved domain" width="1860" height="1560" loading="lazy">
-            <figcaption>Pointwise error from the three-process model, seed 2. The curves trace the internal interfaces.</figcaption>
+            <img src="../../assets/xpinns/irregular-pointwise-error.png" alt="Pointwise error field for the three-process XPINN on the curved domain" width="1860" height="1560" loading="lazy" data-ko-alt="곡선 경계 영역에서 프로세스 3개로 학습한 XPINN의 위치별 오차">
+            <figcaption data-ko="프로세스 3개와 난수 시드 2로 학습한 모델의 위치별 오차입니다. 곡선은 내부 경계면을 나타냅니다.">Pointwise error from the three-process model, seed 2. The curves trace the internal interfaces.</figcaption>
           </figure>
         </div>
-        <p><small>Benchmark results from Minjae Choi, <cite>Parallelization of Physics-Informed Neural Networks using MPI-based Domain Decomposition</cite>, December 19, 2025, pp. 6–7, 10, 12.</small></p>
+        <p><small data-ko="실험 결과 출처는 최민재, {0}, 2025년 12월 19일, 6–7쪽, 10쪽, 12쪽입니다.">Benchmark results from Minjae Choi, <cite>Parallelization of Physics-Informed Neural Networks using MPI-based Domain Decomposition</cite>, December 19, 2025, pp. 6–7, 10, 12.</small></p>
       </section>
 
       <section id="references" class="shell project-results" aria-labelledby="xpinns-references-title">
-        <h2 id="xpinns-references-title">References</h2>
+        <h2 id="xpinns-references-title" data-ko="참고문헌">References</h2>
         <ol class="reference-list">
           <li>
             A. D. Jagtap and G. E. Karniadakis.
@@ -136,7 +137,7 @@
     </article>
   </main>
   <footer class="research-footer section-dark">
-    <div class="shell"><a href="#top">Back to top ↑</a></div>
+    <div class="shell"><a href="#top" data-ko="맨 위로 ↑">Back to top ↑</a></div>
   </footer>
 </body>
 </html>

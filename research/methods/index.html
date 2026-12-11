@@ -4,25 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1420">
-  <meta name="description" content="An introduction to physics-informed neural networks, multigrid, and finite element methods, with an interactive PINN training demo.">
-  <title>Research Methods | Choi Minjae</title>
-  <link rel="stylesheet" href="../../styles.css">
-  <script src="../../main.js" defer></script>
-  <script src="../../pinns-demo.js" defer></script>
+  <meta name="description" content="An introduction to physics-informed neural networks, multigrid, and finite element methods, with an interactive PINN training demo." data-ko-content="물리 정보 신경망, 다중격자법, 유한요소법을 소개하고 PINN 학습 과정을 직접 살펴볼 수 있는 예시를 제공합니다.">
+  <title data-ko="연구 방법 | 최민재">Research Methods | Choi Minjae</title>
+  <link rel="stylesheet" href="../../styles.css?v=bilingual">
+  <script src="../../main.js?v=bilingual" defer></script>
+  <script src="../../pinns-demo.js?v=bilingual" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-ko="본문으로 바로가기">Skip to content</a>
   <div class="scroll-meter" aria-hidden="true"><span id="scroll-meter-fill"></span></div>
   <header class="site-header">
     <div class="shell nav-inner">
-      <a class="brand" href="../../index.html" aria-label="Minjae Choi, home">Minjae Choi</a>
+      <a class="brand" href="../../index.html" aria-label="Minjae Choi, home" data-ko-label="최민재 홈" data-ko="최민재">Minjae Choi</a>
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
-      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-        <a href="../../about/index.html">About</a>
-        <a href="../index.html">Research</a>
-        <a href="../../blog/index.html">Blog</a>
-        <a href="../../about/index.html#contact">Contact</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-ko-label="주요 메뉴">
+        <a href="../index.html" data-ko="연구">Research</a>
+        <a href="../../blog/index.html" data-ko="블로그">Blog</a>
+        <a href="../../about/index.html#contact" data-ko="연락처">Contact</a>
+        <a href="../../about/index.html" data-ko="소개">About</a>
       </nav>
+      <button class="language-toggle" type="button" hidden></button>
     </div>
   </header>
 
@@ -30,30 +31,30 @@
     <section id="methods" class="section section-light methods research-methods" aria-labelledby="methods-title">
       <div class="shell">
         <div class="research-page-nav">
-          <a class="research-back" href="../index.html"><span aria-hidden="true">←</span> All research projects</a>
+          <a class="research-back" href="../index.html" data-ko="{0} 연구 목록"><span aria-hidden="true">←</span> All research projects</a>
         </div>
-        <h1 id="methods-title" class="display-title">Research <em>methods.</em>
+        <h1 id="methods-title" class="display-title" data-ko="연구 {0}">Research <em data-ko="방법.">methods.</em>
         </h1>
       </div>
       <div class="shell method-stack">
         <article class="method-panel reveal">
           <div class="method-heading">
-            <span class="method-index">01 / PHYSICS-INFORMED AI</span>
+            <span class="method-index" data-ko="01 / 물리 기반 AI">01 / PHYSICS-INFORMED AI</span>
             <h2>PINNs</h2>
-            <p>Physics-informed neural networks (PINNs)<sup class="reference-call"><a href="../mpu-pinns/index.html#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup> approximate PDE solutions by minimizing losses derived from governing equations and boundary conditions. The training objective may fluctuate as optimization proceeds.</p>
+            <p data-ko="물리 정보 신경망(PINNs){0}은 지배방정식과 경계조건에서 얻은 손실을 최소화해 편미분방정식의 해를 근사합니다. 최적화 과정에서 손실값은 일시적으로 오르내릴 수 있습니다.">Physics-informed neural networks (PINNs)<sup class="reference-call"><a href="../mpu-pinns/index.html#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs" data-ko-label="참고문헌 1, 기존 PINNs">[1]</a></sup> approximate PDE solutions by minimizing losses derived from governing equations and boundary conditions. The training objective may fluctuate as optimization proceeds.</p>
           </div>
-          <div class="pinns-demo" aria-label="Illustrative PINN training progress demonstration">
-            <div class="flow-diagram" aria-label="Coordinates enter a neural network, whose output is checked against physical laws to form a loss">
-              <span>input <b>(x, t)</b></span><i>→</i><span>network <b>uθ</b></span><i>→</i><span>physics residual</span><i>→</i><span><b>loss</b></span>
+          <div class="pinns-demo" aria-label="Illustrative PINN training progress demonstration" data-ko-label="PINN 학습 과정을 보여 주는 예시">
+            <div class="flow-diagram" aria-label="Coordinates enter a neural network, whose output is checked against physical laws to form a loss" data-ko-label="신경망에 좌표를 입력하고 출력이 물리 법칙을 만족하는지 확인해 손실을 계산하는 과정">
+              <span data-ko="입력 {0}">input <b>(x, t)</b></span><i>→</i><span data-ko="신경망 {0}">network <b>uθ</b></span><i>→</i><span data-ko="물리 잔차">physics residual</span><i>→</i><span><b data-ko="손실">loss</b></span>
             </div>
             <div class="chart-heading">
               <div>
-                <span class="fact-label">TRAINING PROGRESS / TOTAL LOSS</span><strong id="phase-title">Initialization</strong>
-              </div><span class="epoch-display">EPOCH <output id="epoch-value" for="epoch-slider">0</output> / 3000</span>
+                <span class="fact-label" data-ko="학습 진행 상황 / 총손실">TRAINING PROGRESS / TOTAL LOSS</span><strong id="phase-title">Initialization</strong>
+              </div><span class="epoch-display" data-ko="에폭 {0} / 3000">EPOCH <output id="epoch-value" for="epoch-slider">0</output> / 3000</span>
             </div>
             <svg id="loss-chart" viewBox="0 0 700 300" role="img" aria-labelledby="chart-title chart-desc">
-              <title id="chart-title">Illustrative PINN total loss over epochs</title>
-              <desc id="chart-desc">A simulated, non-monotonic optimization curve shown on a logarithmic loss axis. Use the slider to inspect its progression.</desc>
+              <title id="chart-title" data-ko="에폭에 따른 PINN 총손실 예시">Illustrative PINN total loss over epochs</title>
+              <desc id="chart-desc" data-ko="손실값이 오르내리는 최적화 과정을 로그 눈금으로 그린 모의 곡선입니다. 슬라이더로 학습 단계를 살펴보세요.">A simulated, non-monotonic optimization curve shown on a logarithmic loss axis. Use the slider to inspect its progression.</desc>
               <g class="chart-grid">
                 <line x1="66" y1="30" x2="676" y2="30"/>
                 <line x1="66" y1="103" x2="676" y2="103"/>
@@ -61,7 +62,7 @@
                 <line x1="66" y1="249" x2="676" y2="249"/>
               </g>
               <g class="chart-labels">
-                <text x="8" y="34">10⁰</text><text x="8" y="107">10⁻¹</text><text x="8" y="180">10⁻²</text><text x="8" y="253">10⁻³</text><text x="66" y="284">0</text><text x="340" y="284">1500</text><text x="641" y="284">3000</text><text x="70" y="18">LOSS / LOG SCALE</text><text x="636" y="297">EPOCH</text>
+                <text x="8" y="34">10⁰</text><text x="8" y="107">10⁻¹</text><text x="8" y="180">10⁻²</text><text x="8" y="253">10⁻³</text><text x="66" y="284">0</text><text x="340" y="284">1500</text><text x="641" y="284">3000</text><text x="70" y="18" data-ko="손실 / 로그 눈금">LOSS / LOG SCALE</text><text x="636" y="297" data-ko="에폭">EPOCH</text>
               </g>
               <path id="loss-context" class="loss-context"/>
               <path id="loss-progress" class="loss-progress"/>
@@ -69,26 +70,26 @@
               <circle id="loss-dot" class="loss-dot" cx="66" cy="30" r="6"/>
             </svg>
             <div class="demo-controls">
-              <label for="epoch-slider">Epoch <span class="sr-only">of illustrative training</span></label><input id="epoch-slider" type="range" min="0" max="3000" step="10" value="0" aria-describedby="demo-disclaimer"><button id="play-button" type="button">Play</button><button id="replay-button" type="button">Replay</button>
+              <label for="epoch-slider" data-ko="{0} 에폭">Epoch <span class="sr-only" data-ko="예시 학습의">of illustrative training</span></label><input id="epoch-slider" type="range" min="0" max="3000" step="10" value="0" aria-describedby="demo-disclaimer"><button id="play-button" type="button">Play</button><button id="replay-button" type="button" data-ko="다시 재생">Replay</button>
             </div>
             <p id="phase-description" class="phase-description">The starting objective is high; PDE and boundary residuals have not yet been reduced.</p>
-            <p class="formula">ℒ = λ<sub>PDE</sub> · ℒ<sub>PDE</sub> + λ<sub>BC</sub> · ℒ<sub>BC</sub> <span>(+ other constraints when used)</span>
+            <p class="formula">ℒ = λ<sub>PDE</sub> · ℒ<sub>PDE</sub> + λ<sub>BC</sub> · ℒ<sub>BC</sub> <span data-ko="(다른 제약조건이 있으면 추가)">(+ other constraints when used)</span>
             </p>
-            <p id="demo-disclaimer" class="demo-disclaimer">Illustrative PINN optimization curve — not experimental measurements. No model is trained in the browser.</p>
+            <p id="demo-disclaimer" class="demo-disclaimer" data-ko="PINN의 최적화 과정을 설명하기 위해 만든 예시 곡선입니다. 실제 실험값은 아니며 브라우저에서 모델을 학습하지 않습니다.">Illustrative PINN optimization curve — not experimental measurements. No model is trained in the browser.</p>
           </div>
         </article>
         <div class="method-pair">
-          <article class="mini-method reveal"><span class="method-index">02 / NUMERICAL ACCELERATION</span>
-            <h2>Multigrid</h2>
-            <p>Classical multigrid uses multiple grid resolutions to reduce error at different spatial scales. MPU-PINNs takes inspiration from coarse-to-fine progression, but transfers neural network parameters rather than performing a classical V-cycle.</p>
-            <div class="grid-diagram" aria-label="A coarse grid followed by a finer grid">
+          <article class="mini-method reveal"><span class="method-index" data-ko="02 / 수치 계산 가속">02 / NUMERICAL ACCELERATION</span>
+            <h2 data-ko="다중격자법">Multigrid</h2>
+            <p data-ko="다중격자법은 해상도가 다른 여러 격자를 이용해 다양한 공간 규모의 오차를 줄입니다. MPU-PINNs는 성긴 격자에서 촘촘한 격자로 진행하는 아이디어를 가져와, 고전적인 V-사이클 대신 단계마다 신경망 매개변수를 전달합니다.">Classical multigrid uses multiple grid resolutions to reduce error at different spatial scales. MPU-PINNs takes inspiration from coarse-to-fine progression, but transfers neural network parameters rather than performing a classical V-cycle.</p>
+            <div class="grid-diagram" aria-label="A coarse grid followed by a finer grid" data-ko-label="성긴 격자에서 더 촘촘한 격자로 넘어가는 과정">
               <span class="coarse-grid"></span><b>→</b><span class="fine-grid"></span>
             </div>
           </article>
-          <article class="mini-method reveal"><span class="method-index">03 / NUMERICAL PDE SOLVER</span>
+          <article class="mini-method reveal"><span class="method-index" data-ko="03 / 편미분방정식 수치해법">03 / NUMERICAL PDE SOLVER</span>
             <h2>FEM</h2>
-            <p>Finite Element Methods split a domain into elements. A weak formulation produces element contributions, which are assembled into a global system and solved for an approximate field.</p>
-            <div class="fem-diagram" aria-label="A mesh of triangular elements leading to the system A u equals b">
+            <p data-ko="유한요소법(FEM)은 영역을 작은 요소로 나눕니다. 약형으로부터 각 요소의 기여분을 구하고, 이를 하나의 전체 연립방정식으로 조립한 다음 풀어 근사해를 얻습니다.">Finite Element Methods split a domain into elements. A weak formulation produces element contributions, which are assembled into a global system and solved for an approximate field.</p>
+            <div class="fem-diagram" aria-label="A mesh of triangular elements leading to the system A u equals b" data-ko-label="삼각형 요소로 나눈 격자에서 연립방정식 Au = b를 구성하는 과정">
               <svg viewBox="0 0 164 94" aria-hidden="true">
                 <path d="M1 1H163V93H1ZM1 47H163M41 1V93M82 1V93M123 1V93M1 1L41 47 82 1 123 47 163 1M1 93L41 47 82 93 123 47 163 93" fill="none" stroke="currentColor" stroke-width="1.5"/>
               </svg><b>→</b><span>Au = b</span>
@@ -99,7 +100,7 @@
     </section>
   </main>
   <footer class="research-footer section-dark">
-    <div class="shell"><a href="#top">Back to top ↑</a></div>
+    <div class="shell"><a href="#top" data-ko="맨 위로 ↑">Back to top ↑</a></div>
   </footer>
 </body>
 </html>

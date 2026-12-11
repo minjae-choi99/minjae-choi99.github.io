@@ -12,6 +12,12 @@ python -m http.server 8000
 
 Visit `http://localhost:8000/` for Home, `/about/` for the biography and contact information, `/research/` for the project overview, and `/blog/` for research notes. Each project links to a detail page. The Research methods link opens the explanations and PINNs demo.
 
+## Korean and English
+
+The header switches between Korean (default) and English without navigating away. The browser saves the selection in local storage for the next page or visit. To test persistence across pages, use the local HTTP server above.
+
+Keep the English text in the HTML and add its Korean translation in `data-ko`. Use `{0}`, `{1}`, etc. for direct child elements in their original index order, placing them where they belong in the Korean sentence. Use `data-ko-label`, `data-ko-alt`, and `data-ko-content` for accessibility labels, image descriptions, and metadata. The interactive demo's changing labels are in `pinns-demo.js`.
+
 ## Publish with GitHub Pages
 
 1. Push `index.html`, `about/`, `research/`, `blog/`, `styles.css`, both JavaScript files, the referenced images from `assets/`, `README.md`, and `.nojekyll` to the default branch of `minjae-choi99.github.io`.

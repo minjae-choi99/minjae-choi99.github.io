@@ -4,51 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1420">
-  <meta name="description" content="Reproducing XPINNs with MPI on two Poisson problems and comparing training time with solution accuracy.">
-  <title>Reproducing XPINNs with MPI-based Parallelization | Minjae Choi</title>
-  <link rel="stylesheet" href="../../styles.css">
-  <script src="../../main.js" defer></script>
+  <meta name="description" content="Reproducing XPINNs with MPI on two Poisson problems and comparing training time with solution accuracy." data-ko-content="두 포아송 문제에서 MPI로 XPINNs를 재현하고 학습 시간과 해의 정확도를 비교했습니다.">
+  <title data-ko="MPI 병렬화로 XPINNs 재현하기 | 최민재">Reproducing XPINNs with MPI-based Parallelization | Minjae Choi</title>
+  <link rel="stylesheet" href="../../styles.css?v=bilingual">
+  <script src="../../main.js?v=bilingual" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-ko="본문으로 바로가기">Skip to content</a>
   <div class="scroll-meter" aria-hidden="true"><span id="scroll-meter-fill"></span></div>
   <header class="site-header">
     <div class="shell nav-inner">
-      <a class="brand" href="../../index.html" aria-label="Minjae Choi, home">Minjae Choi</a>
+      <a class="brand" href="../../index.html" aria-label="Minjae Choi, home" data-ko-label="최민재 홈" data-ko="최민재">Minjae Choi</a>
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
-      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-        <a href="../../about/index.html">About</a>
-        <a href="../../research/index.html">Research</a>
-        <a href="../index.html" aria-current="true">Blog</a>
-        <a href="../../about/index.html#contact">Contact</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-ko-label="주요 메뉴">
+        <a href="../../research/index.html" data-ko="연구">Research</a>
+        <a href="../index.html" aria-current="true" data-ko="블로그">Blog</a>
+        <a href="../../about/index.html#contact" data-ko="연락처">Contact</a>
+        <a href="../../about/index.html" data-ko="소개">About</a>
       </nav>
+      <button class="language-toggle" type="button" hidden></button>
     </div>
   </header>
 
   <main id="main" class="about-page section-dark">
     <article class="shell about-shell" aria-labelledby="post-title">
       <div class="research-page-nav">
-        <a class="research-back" href="../index.html"><span aria-hidden="true">←</span> All posts</a>
+        <a class="research-back" href="../index.html" data-ko="{0} 전체 글"><span aria-hidden="true">←</span> All posts</a>
       </div>
       <header class="about-heading">
-        <h1 id="post-title">Reproducing XPINNs with MPI-based Parallelization</h1>
-        <p><time datetime="2026-05-15">May 15, 2026</time></p>
+        <h1 id="post-title" data-ko="MPI 병렬화로 XPINNs 재현하기">Reproducing XPINNs with MPI-based Parallelization</h1>
+        <p><time datetime="2026-05-15" data-ko="2026년 5월 15일">May 15, 2026</time></p>
       </header>
       <section class="about-section" aria-labelledby="implementation-title">
-        <h2 id="implementation-title">Training one network per subdomain</h2>
-        <p>While working on physics-informed neural networks (PINNs), I became interested in the domain decomposition and parallelization strategies proposed for extended PINNs (XPINNs)<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 1, XPINNs">[1]</a>, <a href="#ref-parallel-pinns" aria-label="Reference 2, Parallel PINNs">[2]</a></sup>. I implemented MPI-based domain decomposition and tested XPINNs on two Poisson problems to see how the approach affects training time and solution accuracy.</p>
-        <p>Each MPI process trains a network on its own subdomain. Neighboring processes exchange predictions and PDE residuals along their shared interface, so the local losses can penalize disagreement at the boundary.</p>
+        <h2 id="implementation-title" data-ko="하위 영역마다 신경망 하나씩 학습하기">Training one network per subdomain</h2>
+        <p data-ko="물리 정보 신경망(PINNs)을 연구하면서 확장형 PINNs(XPINNs)가 제안한 영역 분할과 병렬화 방법{0}에 관심이 생겼습니다. MPI로 영역 분할을 구현하고 두 가지 포아송 문제에 XPINNs를 적용해 학습 시간과 해의 정확도가 어떻게 달라지는지 살펴봤습니다.">While working on physics-informed neural networks (PINNs), I became interested in the domain decomposition and parallelization strategies proposed for extended PINNs (XPINNs)<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 1, XPINNs" data-ko-label="참고문헌 1, XPINNs">[1]</a>, <a href="#ref-parallel-pinns" aria-label="Reference 2, Parallel PINNs" data-ko-label="참고문헌 2, 병렬 PINNs">[2]</a></sup>. I implemented MPI-based domain decomposition and tested XPINNs on two Poisson problems to see how the approach affects training time and solution accuracy.</p>
+        <p data-ko="각 MPI 프로세스는 자신이 맡은 하위 영역에서 신경망 하나를 학습합니다. 이웃한 프로세스끼리 공유 경계에서 예측값과 편미분방정식의 잔차를 교환해 두 모델의 결과가 다를수록 각 영역의 손실이 커지도록 했습니다.">Each MPI process trains a network on its own subdomain. Neighboring processes exchange predictions and PDE residuals along their shared interface, so the local losses can penalize disagreement at the boundary.</p>
         <figure class="deep-figure blog-figure">
-          <img src="../../assets/xpinns/mpi-message-passing.png" alt="Four subdomain networks exchange messages before computing their losses and updating their parameters" width="1674" height="790">
-          <figcaption>One training step with four subdomain networks. The arrows show MPI exchanges before the local parameter updates.</figcaption>
+          <img src="../../assets/xpinns/mpi-message-passing.png" alt="Four subdomain networks exchange messages before computing their losses and updating their parameters" width="1674" height="790" data-ko-alt="네 하위 영역의 신경망이 손실을 계산하고 매개변수를 갱신하기 전에 메시지를 교환하는 모습">
+          <figcaption data-ko="네 신경망의 한 학습 단계입니다. 화살표는 각 신경망이 매개변수를 갱신하기 전에 MPI로 데이터를 주고받는 과정을 나타냅니다.">One training step with four subdomain networks. The arrows show MPI exchanges before the local parameter updates.</figcaption>
         </figure>
       </section>
       <section class="about-section" aria-labelledby="scaling-title">
-        <h2 id="scaling-title">Faster training on the unit square</h2>
-        <p>For the rectangular domain, the exact solution was <span class="project-formula">u(x, y) = sin(πx) sin(πy)</span>. Increasing the process count from one to eight reduced training time from 3,959.4 seconds to 368.2 seconds over 30,000 epochs. That was a 10.75× speedup relative to the one-process run. The architecture also changed with the domain partition, as detailed on the project page.</p>
+        <h2 id="scaling-title" data-ko="단위 정사각형에서 학습 시간 단축하기">Faster training on the unit square</h2>
+        <p data-ko="직사각형 영역에서는 정확해를 {0}로 설정했습니다. 프로세스를 1개에서 8개로 늘리자 30,000에폭 학습 시간이 3,959.4초에서 368.2초로 줄었습니다. 단일 프로세스보다 10.75배 빨라졌습니다. 영역 분할에 따라 신경망 구조도 달라졌으며, 자세한 내용은 연구 페이지에 정리했습니다.">For the rectangular domain, the exact solution was <span class="project-formula">u(x, y) = sin(πx) sin(πy)</span>. Increasing the process count from one to eight reduced training time from 3,959.4 seconds to 368.2 seconds over 30,000 epochs. That was a 10.75× speedup relative to the one-process run. The architecture also changed with the domain partition, as detailed on the project page.</p>
         <table class="project-table" aria-labelledby="scaling-title">
           <thead>
-            <tr><th scope="col">MPI processes</th><th scope="col">Time (s)</th><th scope="col">Speedup</th><th scope="col">Relative L2 error</th></tr>
+            <tr><th scope="col" data-ko="MPI 프로세스 수">MPI processes</th><th scope="col" data-ko="시간(초)">Time (s)</th><th scope="col" data-ko="속도 향상">Speedup</th><th scope="col" data-ko="상대 L² 오차">Relative L2 error</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">1</th><td>3,959.4</td><td>1.00×</td><td>1.65%</td></tr>
@@ -59,22 +60,22 @@
         </table>
       </section>
       <section class="about-section" aria-labelledby="curved-title">
-        <h2 id="curved-title">A second test on an irregular domain</h2>
-        <p>I used <span class="project-formula">u(x, y) = e<sup>x</sup> + e<sup>y</sup></span> as the exact solution. The three-process model recovered the solution with a relative L2 error of 0.327%, up from 0.191% for one process. Total training time fell from about 210 to 120 seconds. The MPI timer, which includes computation of the interface loss, accounted for nearly half of the three-process run.</p>
+        <h2 id="curved-title" data-ko="두 번째 실험, 불규칙한 영역">A second test on an irregular domain</h2>
+        <p data-ko="정확해는 {0}로 설정했습니다. 프로세스를 1개에서 3개로 늘리자 상대 L² 오차는 0.191%에서 0.327%로 증가했고, 총 학습 시간은 약 210초에서 120초로 줄었습니다. 프로세스 3개를 사용한 실험에서는 경계면 손실 계산을 포함한 MPI 측정 시간이 전체의 절반 가까이를 차지했습니다.">I used <span class="project-formula">u(x, y) = e<sup>x</sup> + e<sup>y</sup></span> as the exact solution. The three-process model recovered the solution with a relative L2 error of 0.327%, up from 0.191% for one process. Total training time fell from about 210 to 120 seconds. The MPI timer, which includes computation of the interface loss, accounted for nearly half of the three-process run.</p>
       </section>
       <section class="about-section" aria-labelledby="tradeoff-title">
-        <h2 id="tradeoff-title">What changes as the domain is split further?</h2>
-        <p>Across the rectangular runs, the relative error grew as the process count increased. The parallel PINN study compares the communication costs of XPINNs and conservative PINNs (cPINNs)<sup class="reference-call"><a href="#ref-parallel-pinns" aria-label="Reference 2, Parallel PINNs">[2]</a></sup>. Communication accounts for part of each run’s elapsed time. How strongly the interface losses couple neighboring models, and how those models optimize together, are separate questions I want to investigate.</p>
-        <p>Hu and colleagues describe a related trade-off<sup class="reference-call"><a href="#ref-generalization" aria-label="Reference 3, XPINN generalization">[3]</a></sup>. Dividing the domain can simplify the solution that each network has to learn, while giving each model fewer training points and potentially making it more prone to overfitting.</p>
-        <p>I plan to investigate the balance between scalability and solution accuracy in distributed PINNs. I welcome feedback on these results.</p>
-        <p lang="ko">한국어로도 의견 남겨주셔도 됩니다. 내용 중 잘못된 부분이나 다른 관점이 있다면 편하게 말씀해주시면 감사하겠습니다.</p>
+        <h2 id="tradeoff-title" data-ko="영역을 더 나누면 무엇이 달라질까?">What changes as the domain is split further?</h2>
+        <p data-ko="직사각형 영역에서는 프로세스가 많아질수록 상대 오차가 커졌습니다. 병렬 PINN 연구{0}에서는 XPINNs와 보존형 PINNs(cPINNs)의 통신 비용을 비교합니다. 통신은 전체 실행 시간의 일부를 차지합니다. 경계면 손실이 이웃한 모델을 얼마나 강하게 연결하는지, 이 모델들이 함께 어떻게 최적화되는지도 더 알아보고 싶습니다.">Across the rectangular runs, the relative error grew as the process count increased. The parallel PINN study compares the communication costs of XPINNs and conservative PINNs (cPINNs)<sup class="reference-call"><a href="#ref-parallel-pinns" aria-label="Reference 2, Parallel PINNs" data-ko-label="참고문헌 2, 병렬 PINNs">[2]</a></sup>. Communication accounts for part of each run’s elapsed time. How strongly the interface losses couple neighboring models, and how those models optimize together, are separate questions I want to investigate.</p>
+        <p data-ko="Hu 등의 연구{0}에서도 비슷한 상충 관계를 설명합니다. 영역을 나누면 각 신경망이 학습할 해의 형태가 단순해질 수 있습니다. 동시에 모델마다 쓸 수 있는 학습점이 줄어 과적합 위험이 커질 수 있습니다.">Hu and colleagues describe a related trade-off<sup class="reference-call"><a href="#ref-generalization" aria-label="Reference 3, XPINN generalization" data-ko-label="참고문헌 3, XPINN의 일반화 성능">[3]</a></sup>. Dividing the domain can simplify the solution that each network has to learn, while giving each model fewer training points and potentially making it more prone to overfitting.</p>
+        <p data-ko="앞으로 분산 PINNs에서 확장성과 해의 정확도 사이의 균형을 연구할 계획입니다.">I plan to investigate the balance between scalability and solution accuracy in distributed PINNs. I welcome feedback on these results.</p>
+        <p data-ko="내용 중 잘못된 부분이나 다른 관점이 있다면 편하게 말씀해 주세요.">Comments in Korean are welcome, too. Please feel free to point out any mistakes or share a different perspective.</p>
         <div class="about-links">
-          <a href="../../research/xpinns/index.html">XPINNs project and results</a>
-          <a href="https://www.linkedin.com/pulse/reproducing-xpinns-mpi-based-parallelization-%EB%AF%BC%EC%9E%AC-%EC%B5%9C-mdjrc/">Original LinkedIn article</a>
+          <a href="../../research/xpinns/index.html" data-ko="XPINNs 연구 및 실험 결과">XPINNs project and results</a>
+          <a href="https://www.linkedin.com/pulse/reproducing-xpinns-mpi-based-parallelization-%EB%AF%BC%EC%9E%AC-%EC%B5%9C-mdjrc/" data-ko="LinkedIn 원문">Original LinkedIn article</a>
         </div>
       </section>
       <section class="about-section" aria-labelledby="references-title">
-        <h2 id="references-title">References</h2>
+        <h2 id="references-title" data-ko="참고문헌">References</h2>
         <ol class="reference-list">
           <li id="ref-xpinns">A. D. Jagtap and G. E. Karniadakis. <cite><a href="https://doi.org/10.4208/cicp.OA-2020-0164">Extended Physics-Informed Neural Networks (XPINNs): A Generalized Space-Time Domain Decomposition Based Deep Learning Framework for Nonlinear Partial Differential Equations</a></cite>. <i>Communications in Computational Physics</i> (2020).</li>
           <li id="ref-parallel-pinns">K. Shukla, A. D. Jagtap, and G. E. Karniadakis. <cite><a href="https://doi.org/10.1016/j.jcp.2021.110683">Parallel physics-informed neural networks via domain decomposition</a></cite>. <i>Journal of Computational Physics</i> (2021).</li>
@@ -84,7 +85,7 @@
     </article>
   </main>
   <footer class="research-footer section-dark">
-    <div class="shell"><a href="#top">Back to top ↑</a></div>
+    <div class="shell"><a href="#top" data-ko="맨 위로 ↑">Back to top ↑</a></div>
   </footer>
 </body>
 </html>

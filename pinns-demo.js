@@ -37,6 +37,31 @@
   let playing = false;
   let frame = 0;
   let lastTime = 0;
+  const labels = {
+    en: {
+      play: 'Play', pause: 'Pause',
+      phases: [
+        ['Initialization', 'The starting objective is high; PDE and boundary residuals have not yet been reduced.'],
+        ['Learning', 'The illustrative objective decreases overall, with local fluctuations during optimization.'],
+        ['Refinement', 'The curve trends toward a lower objective here. Real PINN training is not guaranteed to converge.']
+      ]
+    },
+    ko: {
+      play: '재생', pause: '일시정지',
+      phases: [
+        ['초기화', '아직 편미분방정식과 경계조건의 잔차가 커서 초기 손실값이 높습니다.'],
+        ['학습', '최적화 과정에서 손실값이 오르내리지만 전반적으로는 감소합니다.'],
+        ['미세 조정', '이 예시에서는 손실값이 더 낮아집니다. 실제 PINN 학습에서 항상 수렴이 보장되지는 않습니다.']
+      ]
+    }
+  };
+  function updateLabels() {
+    const copy = labels[document.documentElement.lang];
+    const phase = epoch < 700 ? 0 : epoch < 2100 ? 1 : 2;
+    [phaseTitle.textContent, phaseDescription.textContent] = copy.phases[phase];
+    playButton.textContent = playing ? copy.pause : copy.play;
+  }
+  document.addEventListener('portfolio-language-change', updateLabels);
   function render(nextEpoch) {
     epoch = Math.min(maxEpoch, Math.max(0, Math.round(nextEpoch / 10) * 10));
     const index = epoch / 10;
@@ -47,16 +72,7 @@
     dot.setAttribute('cy', y(values[index]));
     slider.value = String(epoch);
     epochOutput.value = String(epoch);
-    if (epoch < 700) {
-      phaseTitle.textContent = 'Initialization';
-      phaseDescription.textContent = 'The starting objective is high; PDE and boundary residuals have not yet been reduced.';
-    } else if (epoch < 2100) {
-      phaseTitle.textContent = 'Learning';
-      phaseDescription.textContent = 'The illustrative objective decreases overall, with local fluctuations during optimization.';
-    } else {
-      phaseTitle.textContent = 'Refinement';
-      phaseDescription.textContent = 'The curve trends toward a lower objective here. Real PINN training is not guaranteed to converge.';
-    }
+    updateLabels();
     if (epoch === maxEpoch && playing) stop();
   }
   function stop() {
@@ -64,7 +80,7 @@
     cancelAnimationFrame(frame);
     frame = 0;
     lastTime = 0;
-    playButton.textContent = 'Play';
+    updateLabels();
   }
   function tick(time) {
     if (!playing) return;
@@ -81,7 +97,7 @@
     if (epoch >= maxEpoch) render(0);
     playbackEpoch = epoch;
     playing = true;
-    playButton.textContent = 'Pause';
+    updateLabels();
     lastTime = 0;
     frame = requestAnimationFrame(tick);
   }

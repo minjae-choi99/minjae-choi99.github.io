@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1420">
-  <meta name="description" content="Minjae Choi’s research and writing on numerical methods and scientific machine learning.">
-  <title>Minjae Choi | Scientific Computing</title>
-  <link rel="stylesheet" href="styles.css?v=compact-home">
-  <script src="main.js?v=editorial-home" defer></script>
+  <meta name="description" content="Minjae Choi’s research and writing on numerical methods and scientific machine learning." data-ko-content="수치해석과 과학 머신러닝에 관한 최민재의 연구와 글을 소개합니다.">
+  <title data-ko="최민재 | 과학계산">Minjae Choi | Scientific Computing</title>
+  <link rel="stylesheet" href="styles.css?v=bilingual">
+  <script src="main.js?v=bilingual" defer></script>
   <script>
     (() => {
       function redirectMovedSection() {
@@ -25,60 +25,61 @@
   </script>
 </head>
 <body id="top" class="home">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-ko="본문으로 바로가기">Skip to content</a>
   <div class="scroll-meter" aria-hidden="true"><span id="scroll-meter-fill"></span></div>
   <header class="site-header">
     <div class="shell nav-inner">
-      <a class="brand" href="index.html" aria-label="Minjae Choi, home" aria-current="page">Minjae Choi</a>
+      <a class="brand" href="index.html" aria-label="Minjae Choi, home" aria-current="page" data-ko-label="최민재 홈" data-ko="최민재">Minjae Choi</a>
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
-      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-        <a href="about/index.html">About</a>
-        <a href="research/index.html">Research</a>
-        <a href="blog/index.html">Blog</a>
-        <a href="about/index.html#contact">Contact</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-ko-label="주요 메뉴">
+        <a href="research/index.html" data-ko="연구">Research</a>
+        <a href="blog/index.html" data-ko="블로그">Blog</a>
+        <a href="about/index.html#contact" data-ko="연락처">Contact</a>
+        <a href="about/index.html" data-ko="소개">About</a>
       </nav>
+      <button class="language-toggle" type="button" hidden></button>
     </div>
   </header>
 
   <main id="main">
     <section class="home-intro section-dark" aria-labelledby="home-title">
       <div class="shell">
-        <h1 id="home-title"><span>Rooted in mathematics,</span> <span>driven by curiosity.</span></h1>
-        <p>I studied mathematics with a minor in education before pursuing computational science and engineering. I build numerical PDE solvers and physics-informed models while developing embedded software skills in C and C++.</p>
+        <h1 id="home-title"><span data-ko="수학에 뿌리를 두고,">Rooted in mathematics,</span> <span data-ko="호기심을 따라갑니다.">driven by curiosity.</span></h1>
+        <p data-ko="수학을 전공하고 교육학을 부전공한 뒤 계산과학공학을 공부했습니다. 편미분방정식을 푸는 수치해석 프로그램과 물리 법칙을 반영한 모델을 만들고, C와 C++로 임베디드 소프트웨어를 개발하는 법을 배우고 있습니다.">I studied mathematics with a minor in education before pursuing computational science and engineering. I build numerical PDE solvers and physics-informed models while developing embedded software skills in C and C++.</p>
       </div>
     </section>
 
     <div class="shell home-content">
       <section aria-labelledby="latest-posts">
-        <h2 id="latest-posts">Latest posts</h2>
+        <h2 id="latest-posts" data-ko="최근 글">Latest posts</h2>
         <ul class="home-posts" role="list">
           <li>
             <a class="home-post" href="blog/coarse-to-fine-pinns/index.html" aria-labelledby="home-mpu-post-title">
               <div class="home-post-copy">
-                <h3 id="home-mpu-post-title">Why train PINNs from coarse to fine?</h3>
-                <time datetime="2026-12-10">December 10, 2026</time>
+                <h3 id="home-mpu-post-title" data-ko="PINNs 학습을 왜 적은 수의 점에서 시작할까?">Why train PINNs from coarse to fine?</h3>
+                <time datetime="2026-12-10" data-ko="2026년 12월 10일">December 10, 2026</time>
               </div>
-              <img src="assets/mpu-parameter-transfer.jpg" alt="MPU-PINNs training workflow from coarse to fine" width="3114" height="906" decoding="async">
+              <img src="assets/mpu-parameter-transfer.jpg" alt="MPU-PINNs training workflow from coarse to fine" width="3114" height="906" decoding="async" data-ko-alt="학습점을 단계적으로 늘려 가는 MPU-PINNs 학습 과정">
             </a>
           </li>
           <li>
             <a class="home-post" href="blog/reproducing-xpinns/index.html" aria-labelledby="home-xpinns-post-title">
               <div class="home-post-copy">
-                <h3 id="home-xpinns-post-title">Reproducing XPINNs with MPI-based Parallelization</h3>
-                <time datetime="2026-05-15">May 15, 2026</time>
+                <h3 id="home-xpinns-post-title" data-ko="MPI 병렬화로 XPINNs 재현하기">Reproducing XPINNs with MPI-based Parallelization</h3>
+                <time datetime="2026-05-15" data-ko="2026년 5월 15일">May 15, 2026</time>
               </div>
-              <img src="assets/xpinns/mpi-message-passing.png" alt="MPI message passing between XPINN subdomain networks" width="1674" height="790" decoding="async">
+              <img src="assets/xpinns/mpi-message-passing.png" alt="MPI message passing between XPINN subdomain networks" width="1674" height="790" decoding="async" data-ko-alt="XPINN 하위 영역별 신경망 사이의 MPI 메시지 교환">
             </a>
           </li>
         </ul>
       </section>
       <section class="home-research" aria-labelledby="home-research-title">
-        <h2 id="home-research-title">Research</h2>
+        <h2 id="home-research-title" data-ko="연구">Research</h2>
         <ul>
           <li><a href="research/mpu-pinns/index.html">MPU-PINNs</a></li>
-          <li><a href="research/3d-poisson-fem/index.html">3D Poisson FEM</a></li>
-          <li><a href="research/thermal-digital-twin/index.html">Thermal Digital Twin</a></li>
-          <li><a href="research/xpinns/index.html">XPINNs with MPI</a></li>
+          <li><a href="research/3d-poisson-fem/index.html" data-ko="3차원 포아송 FEM">3D Poisson FEM</a></li>
+          <li><a href="research/thermal-digital-twin/index.html" data-ko="열 디지털 트윈">Thermal Digital Twin</a></li>
+          <li><a href="research/xpinns/index.html" data-ko="MPI 기반 XPINNs">XPINNs with MPI</a></li>
         </ul>
       </section>
     </div>

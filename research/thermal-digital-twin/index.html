@@ -4,130 +4,131 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1420">
-  <meta name="description" content="A physics-informed inverse heat problem for estimating temperature and diffusivity from synthetic sensors.">
-  <title>Thermal Digital Twin | Choi Minjae</title>
-  <link rel="stylesheet" href="../../styles.css">
-  <script src="../../main.js" defer></script>
+  <meta name="description" content="A physics-informed inverse heat problem for estimating temperature and diffusivity from synthetic sensors." data-ko-content="가상 센서 데이터로 온도와 열확산계수를 추정하는 물리 기반 열전도 역문제를 소개합니다.">
+  <title data-ko="열 디지털 트윈 | 최민재">Thermal Digital Twin | Choi Minjae</title>
+  <link rel="stylesheet" href="../../styles.css?v=bilingual">
+  <script src="../../main.js?v=bilingual" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-ko="본문으로 바로가기">Skip to content</a>
   <div class="scroll-meter" aria-hidden="true"><span id="scroll-meter-fill"></span></div>
   <header class="site-header">
     <div class="shell nav-inner">
-      <a class="brand" href="../../index.html" aria-label="Minjae Choi, home">Minjae Choi</a>
+      <a class="brand" href="../../index.html" aria-label="Minjae Choi, home" data-ko-label="최민재 홈" data-ko="최민재">Minjae Choi</a>
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
-      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-        <a href="../../about/index.html">About</a>
-        <a href="../index.html">Research</a>
-        <a href="../../blog/index.html">Blog</a>
-        <a href="../../about/index.html#contact">Contact</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-ko-label="주요 메뉴">
+        <a href="../index.html" data-ko="연구">Research</a>
+        <a href="../../blog/index.html" data-ko="블로그">Blog</a>
+        <a href="../../about/index.html#contact" data-ko="연락처">Contact</a>
+        <a href="../../about/index.html" data-ko="소개">About</a>
       </nav>
+      <button class="language-toggle" type="button" hidden></button>
     </div>
   </header>
 
   <main id="main">
     <article class="deep-section section-dark" aria-labelledby="project-title">
       <div class="shell research-page-nav">
-        <a class="research-back" href="../index.html"><span aria-hidden="true">←</span> All research projects</a>
+        <a class="research-back" href="../index.html" data-ko="{0} 연구 목록"><span aria-hidden="true">←</span> All research projects</a>
       </div>
       <div class="shell deep-layout">
         <div class="deep-copy reveal">
-          <span class="index">INVERSE HEAT PROBLEM</span>
-          <h1 id="project-title">Thermal Digital Twin</h1>
-          <p>How much can ten temperature sensors tell us about a heated plate? I built a physics-informed model that reconstructs the temperature between sensors and estimates thermal diffusivity, the material property that controls how quickly heat spreads.</p>
+          <span class="index" data-ko="열전도 역문제">INVERSE HEAT PROBLEM</span>
+          <h1 id="project-title" data-ko="열 디지털 트윈">Thermal Digital Twin</h1>
+          <p data-ko="온도 센서 10개만으로 가열된 평판에 대해 얼마나 알 수 있을까요? 센서 사이의 온도를 복원하고 열이 퍼지는 속도를 결정하는 물성인 열확산계수를 추정하는 물리 기반 모델을 만들었습니다.">How much can ten temperature sensors tell us about a heated plate? I built a physics-informed model that reconstructs the temperature between sensors and estimates thermal diffusivity, the material property that controls how quickly heat spreads.</p>
           <div class="thermal-stats">
             <div>
-              <strong>1.644%</strong><span>Temperature field error (relative L²)</span>
+              <strong>1.644%</strong><span data-ko="온도장 오차(상대 L²)">Temperature field error (relative L²)</span>
             </div>
             <div>
-              <strong>0.370%</strong><span>Diffusivity estimation error</span>
+              <strong>0.370%</strong><span data-ko="열확산계수 추정 오차">Diffusivity estimation error</span>
             </div>
           </div>
-          <p class="stat-note">Conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup> run with one seed and noise-free synthetic sensors.</p>
-          <a class="line-link" href="https://github.com/minjae-choi99/Physics-Informed-Thermal-Digital-Twin" target="_blank" rel="noopener noreferrer">View project on GitHub <span aria-hidden="true">↗</span></a>
+          <p class="stat-note" data-ko="잡음이 없는 가상 센서 데이터와 하나의 난수 시드로 기존 PINN{0}을 학습한 결과입니다.">Conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs" data-ko-label="참고문헌 1, 기존 PINNs">[1]</a></sup> run with one seed and noise-free synthetic sensors.</p>
+          <a class="line-link" href="https://github.com/minjae-choi99/Physics-Informed-Thermal-Digital-Twin" target="_blank" rel="noopener noreferrer" data-ko="GitHub에서 프로젝트 보기 {0}">View project on GitHub <span aria-hidden="true">↗</span></a>
         </div>
         <figure class="deep-figure reveal">
-          <img src="../../assets/thermal-t20.png" alt="Temperature rise at 20 seconds: finite-difference reference, PINN estimate, and absolute error" width="1680" height="532" loading="lazy">
-          <figcaption>Temperature rise at 20 s. The reference and prediction share a color scale, and the third panel shows absolute error.</figcaption>
+          <img src="../../assets/thermal-t20.png" alt="Temperature rise at 20 seconds: finite-difference reference, PINN estimate, and absolute error" width="1680" height="532" loading="lazy" data-ko-alt="20초 후 온도 상승분의 유한차분법 기준값, PINN 추정값과 절대 오차">
+          <figcaption data-ko="20초 후의 온도 상승분입니다. 기준값과 예측값에는 같은 색상 눈금을 사용했고, 세 번째 그림은 절대 오차를 보여 줍니다.">Temperature rise at 20 s. The reference and prediction share a color scale, and the third panel shows absolute error.</figcaption>
         </figure>
       </div>
       <div class="shell project-notes">
         <section>
-          <h2>Checking the solver against an exact solution</h2>
-          <p>I first tested the heat equation on a unit square with a sinusoidal initial temperature and edges held at zero. The temperature pattern keeps its shape and decays at a known rate. This gives an exact reference for checking both the finite-difference solver and the inverse model.</p>
-          <p>Across a 51 × 51 grid and 21 times, the finite-difference solution had a relative L² error of 0.00539%. Given sensor readings from the exact solution, the conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup> estimated a diffusivity of 0.00999651 against the prescribed 0.01. Its temperature field error was 0.226%.</p>
+          <h2 data-ko="정확해로 계산 결과 검증하기">Checking the solver against an exact solution</h2>
+          <p data-ko="먼저 단위 정사각형에서 초기 온도를 사인 함수로 설정하고 변의 온도를 0으로 고정해 열방정식을 풀었습니다. 온도 분포는 형태를 유지하면서 정해진 속도로 감소합니다. 이때의 정확해를 기준으로 유한차분법으로 구한 해와 역문제 모델의 결과를 모두 검증할 수 있습니다.">I first tested the heat equation on a unit square with a sinusoidal initial temperature and edges held at zero. The temperature pattern keeps its shape and decays at a known rate. This gives an exact reference for checking both the finite-difference solver and the inverse model.</p>
+          <p data-ko="51 × 51 격자와 21개 시점에서 유한차분해의 상대 L² 오차는 0.00539%였습니다. 정확해에서 얻은 센서값을 기존 PINN{0}에 입력했을 때 설정값이 0.01인 열확산계수를 0.00999651로 추정했습니다. 온도장 오차는 0.226%였습니다.">Across a 51 × 51 grid and 21 times, the finite-difference solution had a relative L² error of 0.00539%. Given sensor readings from the exact solution, the conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs" data-ko-label="참고문헌 1, 기존 PINNs">[1]</a></sup> estimated a diffusivity of 0.00999651 against the prescribed 0.01. Its temperature field error was 0.226%.</p>
         </section>
         <figure class="deep-figure">
-          <img src="../../assets/thermal-benchmark.png" alt="Four maps at t = 1 showing the exact solution, finite-difference solution, PINN prediction, and absolute prediction error" width="2240" height="532" loading="lazy">
-          <figcaption>The unit-square benchmark at t = 1. The first three panels show the same decaying temperature pattern. The fourth isolates the PINN’s error against the exact solution.</figcaption>
+          <img src="../../assets/thermal-benchmark.png" alt="Four maps at t = 1 showing the exact solution, finite-difference solution, PINN prediction, and absolute prediction error" width="2240" height="532" loading="lazy" data-ko-alt="t = 1에서 정확해, 유한차분해, PINN 예측값, 예측의 절대 오차를 나타낸 네 그림">
+          <figcaption data-ko="t = 1에서 단위 정사각형 문제를 푼 결과입니다. 앞의 세 그림은 같은 형태로 감소하는 온도 분포를, 네 번째는 정확해에 대한 PINN의 오차를 보여 줍니다.">The unit-square benchmark at t = 1. The first three panels show the same decaying temperature pattern. The fourth isolates the PINN’s error against the exact solution.</figcaption>
         </figure>
       </div>
       <div class="shell project-notes">
         <section>
-          <h2>From ten sensors to a temperature field</h2>
-          <p>The plate measures 0.20 × 0.10 m. It starts at 20 °C, with its edges held at that temperature. A Gaussian heat source centered at (0.15 m, 0.05 m) heats the plate for 20 seconds. Its position and strength are known. The unknowns are the temperature rise throughout the plate and its diffusivity, <var>α</var>.</p>
-          <p>A five-point finite-difference solver generates a reference temperature field. Sampling it at ten locations over 41 times gives 410 synthetic readings. These are the only temperature observations used in training. The full 81 × 41 spatial grid at each saved time is used to score the reconstruction.</p>
+          <h2 data-ko="센서 10개로 온도장 복원하기">From ten sensors to a temperature field</h2>
+          <p data-ko="평판의 크기는 0.20 × 0.10 m입니다. 초기 온도는 20 °C이고 가장자리는 이 온도로 고정합니다. 중심이 (0.15 m, 0.05 m)인 가우스 열원으로 평판을 20초 동안 가열합니다. 열원의 위치와 세기는 알고 있으며, 구하려는 값은 평판 전체의 온도 상승분과 열확산계수 {0}입니다.">The plate measures 0.20 × 0.10 m. It starts at 20 °C, with its edges held at that temperature. A Gaussian heat source centered at (0.15 m, 0.05 m) heats the plate for 20 seconds. Its position and strength are known. The unknowns are the temperature rise throughout the plate and its diffusivity, <var>α</var>.</p>
+          <p data-ko="5점 유한차분법으로 기준 온도장을 계산합니다. 10개 위치에서 41개 시점의 값을 추출하면 가상 센서값 410개를 얻습니다. 학습에 사용하는 온도 관측값은 이 410개뿐입니다. 복원 성능을 평가할 때는 저장한 모든 시점의 81 × 41 전체 격자를 사용합니다.">A five-point finite-difference solver generates a reference temperature field. Sampling it at ten locations over 41 times gives 410 synthetic readings. These are the only temperature observations used in training. The full 81 × 41 spatial grid at each saved time is used to score the reconstruction.</p>
         </section>
         <section>
-          <h2>Learning where there is no sensor</h2>
-          <p>A PyTorch network takes position and time as inputs and predicts temperature rise. It has four hidden layers of 64 tanh units each. Between sensors, automatic differentiation gives the time derivative and spatial derivatives needed to check whether a prediction satisfies the heat equation.</p>
-          <p>In the conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup>, the loss combines the heat-equation residual, the initial and boundary conditions, and the sensor mismatch. Their weights are 1, 10, 10, and 10 respectively. Training updates both the network and a positive diffusivity parameter for 5,000 Adam epochs, followed by up to 300 L-BFGS iterations.</p>
+          <h2 data-ko="센서가 없는 곳의 온도 학습하기">Learning where there is no sensor</h2>
+          <p data-ko="PyTorch로 만든 신경망은 위치와 시간을 입력받아 온도 상승분을 예측합니다. 은닉층은 4개이고 각 층에는 tanh 활성화 함수를 쓰는 뉴런이 64개씩 있습니다. 센서 사이에서는 자동 미분으로 시간 및 공간 미분값을 구해 예측이 열방정식을 만족하는지 확인합니다.">A PyTorch network takes position and time as inputs and predicts temperature rise. It has four hidden layers of 64 tanh units each. Between sensors, automatic differentiation gives the time derivative and spatial derivatives needed to check whether a prediction satisfies the heat equation.</p>
+          <p data-ko="기존 PINN{0}의 손실함수는 열방정식 잔차, 초기조건 오차, 경계조건 오차, 센서 관측 오차를 합한 값입니다. 각 가중치는 순서대로 1, 10, 10, 10입니다. 신경망과 양수로 제한한 열확산계수를 Adam으로 5,000에폭 동안 함께 학습한 뒤 L-BFGS를 최대 300회 반복합니다.">In the conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs" data-ko-label="참고문헌 1, 기존 PINNs">[1]</a></sup>, the loss combines the heat-equation residual, the initial and boundary conditions, and the sensor mismatch. Their weights are 1, 10, 10, and 10 respectively. Training updates both the network and a positive diffusivity parameter for 5,000 Adam epochs, followed by up to 300 L-BFGS iterations.</p>
         </section>
       </div>
       <div class="shell project-notes">
         <section>
-          <h2>Recovering the material properties</h2>
-          <p>The conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup> run started with <var>α</var> = 4.0 × 10<sup>−5</sup> m²/s and converged to 8.46744 × 10<sup>−5</sup> m²/s. The simulation reference was 8.43621 × 10<sup>−5</sup> m²/s. With density and heat capacity known, <span class="project-formula">k = αρc<sub>p</sub></span> gives a conductivity of 205.76 W/(m·K), close to the configured 205 W/(m·K).</p>
-          <p>Across the plate and all saved times, the temperature reconstruction had a root-mean-square error of 0.125 K. The largest absolute error was 1.560 K.</p>
+          <h2 data-ko="물성 추정 결과">Recovering the material properties</h2>
+          <p data-ko="기존 PINN{0}의 열확산계수는 {1} = 4.0 × 10{2} m²/s에서 시작해 8.46744 × 10{3} m²/s로 수렴했습니다. 시뮬레이션의 기준값은 8.43621 × 10{4} m²/s였습니다. 알려진 밀도와 비열을 {5}에 대입하면 열전도율은 205.76 W/(m·K)로 설정값 205 W/(m·K)에 가깝습니다.">The conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs" data-ko-label="참고문헌 1, 기존 PINNs">[1]</a></sup> run started with <var>α</var> = 4.0 × 10<sup>−5</sup> m²/s and converged to 8.46744 × 10<sup>−5</sup> m²/s. The simulation reference was 8.43621 × 10<sup>−5</sup> m²/s. With density and heat capacity known, <span class="project-formula">k = αρc<sub>p</sub></span> gives a conductivity of 205.76 W/(m·K), close to the configured 205 W/(m·K).</p>
+          <p data-ko="평판 전체와 저장한 모든 시점에 대해 복원한 온도의 평균제곱근 오차는 0.125 K, 최대 절대 오차는 1.560 K였습니다.">Across the plate and all saved times, the temperature reconstruction had a root-mean-square error of 0.125 K. The largest absolute error was 1.560 K.</p>
         </section>
         <figure class="deep-figure">
-          <img src="../../assets/thermal-diffusivity.png" alt="Learned thermal diffusivity during Adam training, with the final L-BFGS estimate close to the reference value" width="1120" height="490" loading="lazy">
-          <figcaption>The blue curve tracks diffusivity after each Adam update. The star marks the final L-BFGS estimate. The dashed line shows the reference value withheld during training.</figcaption>
+          <img src="../../assets/thermal-diffusivity.png" alt="Learned thermal diffusivity during Adam training, with the final L-BFGS estimate close to the reference value" width="1120" height="490" loading="lazy" data-ko-alt="Adam 학습 중 열확산계수의 변화와 기준값에 근접한 L-BFGS 최종 추정값">
+          <figcaption data-ko="파란 곡선은 Adam으로 갱신할 때마다 얻은 열확산계수이고, 별은 L-BFGS의 최종 추정값입니다. 점선은 학습에 쓰지 않은 기준값입니다.">The blue curve tracks diffusivity after each Adam update. The star marks the final L-BFGS estimate. The dashed line shows the reference value withheld during training.</figcaption>
         </figure>
       </div>
       <section class="shell project-results" aria-labelledby="thermal-results-title">
-        <h2 id="thermal-results-title">Comparing four inverse runs</h2>
-        <p>The conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup> uses fixed loss weights. The extended PINNs (XPINNs)<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 2, XPINNs">[2]</a></sup> divide the plate into halves or quarters, fit a network in each region, and share one diffusivity across them. Penalties on temperature, spatial gradients, and equation residuals couple the networks at their interfaces. The self-adaptive PINN (SA-PINN)<sup class="reference-call"><a href="#ref-sa-pinns" aria-label="Reference 3, SA-PINNs">[3]</a></sup> learns weights for individual physics, initial, and boundary points while keeping the sensor weight fixed.</p>
-        <p>All four plate runs used seed 42, ten noise-free sensor locations, and an RTX 5060 Ti. Field error is the relative L² error in temperature rise across every saved grid point and time.</p>
+        <h2 id="thermal-results-title" data-ko="네 가지 역문제 실험 비교">Comparing four inverse runs</h2>
+        <p data-ko="기존 PINN{0}은 손실 가중치를 고정합니다. 확장형 PINNs(XPINNs){1}는 평판을 두 영역 또는 네 영역으로 나눠 각 영역에 신경망을 하나씩 두고 열확산계수는 공유합니다. 경계면에서 온도, 공간 기울기, 방정식 잔차가 서로 다르면 손실을 부과해 신경망을 연결합니다. 자기적응형 PINN(SA-PINN){2}은 센서 가중치를 고정하고 물리 법칙, 초기조건, 경계조건을 적용하는 각 점의 가중치를 학습합니다.">The conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs" data-ko-label="참고문헌 1, 기존 PINNs">[1]</a></sup> uses fixed loss weights. The extended PINNs (XPINNs)<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 2, XPINNs" data-ko-label="참고문헌 2, XPINNs">[2]</a></sup> divide the plate into halves or quarters, fit a network in each region, and share one diffusivity across them. Penalties on temperature, spatial gradients, and equation residuals couple the networks at their interfaces. The self-adaptive PINN (SA-PINN)<sup class="reference-call"><a href="#ref-sa-pinns" aria-label="Reference 3, SA-PINNs" data-ko-label="참고문헌 3, SA-PINNs">[3]</a></sup> learns weights for individual physics, initial, and boundary points while keeping the sensor weight fixed.</p>
+        <p data-ko="네 평판 실험 모두 난수 시드 42, 잡음 없는 센서 10개, RTX 5060 Ti를 사용했습니다. 온도장 오차는 저장한 모든 격자점과 시점에 걸쳐 온도 상승분의 상대 L² 오차로 계산했습니다.">All four plate runs used seed 42, ten noise-free sensor locations, and an RTX 5060 Ti. Field error is the relative L² error in temperature rise across every saved grid point and time.</p>
         <table class="project-table" aria-labelledby="thermal-results-title">
           <thead>
-            <tr><th scope="col">Method</th><th scope="col">Field error</th><th scope="col">Diffusivity error</th><th scope="col">Training time</th></tr>
+            <tr><th scope="col" data-ko="방법">Method</th><th scope="col" data-ko="온도장 오차">Field error</th><th scope="col" data-ko="열확산계수 오차">Diffusivity error</th><th scope="col" data-ko="학습 시간">Training time</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup></th><td>1.644%</td><td>0.370%</td><td>112.1 s</td></tr>
-            <tr><th scope="row">SA-PINN<sup class="reference-call"><a href="#ref-sa-pinns" aria-label="Reference 3, SA-PINNs">[3]</a></sup></th><td>1.921%</td><td>0.583%</td><td>194.6 s</td></tr>
-            <tr><th scope="row">XPINN<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 2, XPINNs">[2]</a></sup> (2 subdomains)</th><td>2.316%</td><td>1.611%</td><td>612.1 s</td></tr>
-            <tr><th scope="row">XPINN<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 2, XPINNs">[2]</a></sup> (4 subdomains)</th><td>2.339%</td><td>2.089%</td><td>1,351.5 s</td></tr>
+            <tr><th scope="row" data-ko="기존 PINN{0}">Conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs" data-ko-label="참고문헌 1, 기존 PINNs">[1]</a></sup></th><td>1.644%</td><td>0.370%</td><td>112.1 s</td></tr>
+            <tr><th scope="row">SA-PINN<sup class="reference-call"><a href="#ref-sa-pinns" aria-label="Reference 3, SA-PINNs" data-ko-label="참고문헌 3, SA-PINNs">[3]</a></sup></th><td>1.921%</td><td>0.583%</td><td>194.6 s</td></tr>
+            <tr><th scope="row" data-ko="XPINN{0} (2개 영역)">XPINN<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 2, XPINNs" data-ko-label="참고문헌 2, XPINNs">[2]</a></sup> (2 subdomains)</th><td>2.316%</td><td>1.611%</td><td>612.1 s</td></tr>
+            <tr><th scope="row" data-ko="XPINN{0} (4개 영역)">XPINN<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 2, XPINNs" data-ko-label="참고문헌 2, XPINNs">[2]</a></sup> (4 subdomains)</th><td>2.339%</td><td>2.089%</td><td>1,351.5 s</td></tr>
           </tbody>
         </table>
-        <p>For this sensor layout and seed, the conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs">[1]</a></sup> had the lowest field and diffusivity errors and the shortest training time. The four-region XPINN<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 2, XPINNs">[2]</a></sup> trained four networks and enforced agreement along four interface segments, which increased the work per epoch.</p>
+        <p data-ko="이 센서 배치와 난수 시드에서는 기존 PINN{0}의 온도장 오차와 열확산계수 오차가 가장 작고 학습 시간도 가장 짧았습니다. 영역을 네 개로 나눈 XPINN{1}은 신경망 네 개를 학습하고 네 경계 구간에서 결과가 일치하도록 제약을 걸어 에폭당 계산량이 늘었습니다.">For this sensor layout and seed, the conventional PINN<sup class="reference-call"><a href="#ref-conventional-pinns" aria-label="Reference 1, Conventional PINNs" data-ko-label="참고문헌 1, 기존 PINNs">[1]</a></sup> had the lowest field and diffusivity errors and the shortest training time. The four-region XPINN<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 2, XPINNs" data-ko-label="참고문헌 2, XPINNs">[2]</a></sup> trained four networks and enforced agreement along four interface segments, which increased the work per epoch.</p>
       </section>
       <div class="shell project-notes">
         <section>
-          <h2>Running the experiments</h2>
-          <p>The Jupyter notebooks cover the analytical benchmark, the heated plate, and experiments that vary sensor count, measurement noise, and random seed. They use the same Python training code as the command-line interface. Each run saves its configuration, sensor readings, model checkpoint, predictions, and metrics together.</p>
-          <p>The repository also implements coarse-to-fine MPU-PINN training for both problems. Full GPU accuracy results for that extension are pending.</p>
-          <a class="line-link" href="https://github.com/minjae-choi99/Physics-Informed-Thermal-Digital-Twin/blob/67aa88aae42b6f1936fc53bfe117a40b0eff8076/notebooks/02_thermal_digital_twin.ipynb">Open the plate experiment notebook <span aria-hidden="true">↗</span></a>
+          <h2 data-ko="실험 실행하기">Running the experiments</h2>
+          <p data-ko="Jupyter 노트북에는 정확해를 이용한 검증, 평판 가열 실험, 센서 수와 측정 잡음, 난수 시드를 바꾸는 실험이 담겨 있습니다. 명령줄에서 실행할 때와 같은 Python 학습 코드를 사용합니다. 각 실행의 설정, 센서값, 모델 체크포인트, 예측값과 평가 지표를 함께 저장합니다.">The Jupyter notebooks cover the analytical benchmark, the heated plate, and experiments that vary sensor count, measurement noise, and random seed. They use the same Python training code as the command-line interface. Each run saves its configuration, sensor readings, model checkpoint, predictions, and metrics together.</p>
+          <p data-ko="저장소에는 두 문제에서 학습점을 단계적으로 늘리는 MPU-PINN 학습법도 구현했습니다. 이 확장 기법의 전체 GPU 정확도 결과는 아직 집계 중입니다.">The repository also implements coarse-to-fine MPU-PINN training for both problems. Full GPU accuracy results for that extension are pending.</p>
+          <a class="line-link" href="https://github.com/minjae-choi99/Physics-Informed-Thermal-Digital-Twin/blob/67aa88aae42b6f1936fc53bfe117a40b0eff8076/notebooks/02_thermal_digital_twin.ipynb" data-ko="평판 실험 노트북 열기 {0}">Open the plate experiment notebook <span aria-hidden="true">↗</span></a>
         </section>
         <section>
-          <h2>Exploring a saved run</h2>
-          <p>In the Streamlit dashboard, select a trained model and move through time to compare its prediction, the finite-difference field, and the local error. The error for the selected frame shows when the reconstruction struggles. The full space-time metric summarizes the entire run.</p>
-          <p>For XPINNs<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 2, XPINNs">[2]</a></sup>, the dashboard shows the interface losses. For SA-PINNs<sup class="reference-call"><a href="#ref-sa-pinns" aria-label="Reference 3, SA-PINNs">[3]</a></sup>, it shows how the learned point weights evolved. A downloadable report includes the configuration, metrics, sensor readings, training history, and figures.</p>
-          <a class="line-link" href="https://github.com/minjae-choi99/Physics-Informed-Thermal-Digital-Twin/blob/67aa88aae42b6f1936fc53bfe117a40b0eff8076/docs/dashboard-guide.md">Read the dashboard guide <span aria-hidden="true">↗</span></a>
+          <h2 data-ko="저장한 실험 살펴보기">Exploring a saved run</h2>
+          <p data-ko="Streamlit 대시보드에서 학습한 모델을 선택하고 시간을 이동하며 모델 예측값과 유한차분법 온도장, 국소 오차를 비교할 수 있습니다. 선택한 시점의 오차로 복원이 어려운 순간을 확인하고, 전체 시공간 지표로 실험 전반의 성능을 파악할 수 있습니다.">In the Streamlit dashboard, select a trained model and move through time to compare its prediction, the finite-difference field, and the local error. The error for the selected frame shows when the reconstruction struggles. The full space-time metric summarizes the entire run.</p>
+          <p data-ko="XPINNs{0}에서는 경계면 손실을, SA-PINNs{1}에서는 학습점별 가중치의 변화를 보여 줍니다. 설정, 평가 지표, 센서값, 학습 이력과 그림을 담은 보고서도 내려받을 수 있습니다.">For XPINNs<sup class="reference-call"><a href="#ref-xpinns" aria-label="Reference 2, XPINNs" data-ko-label="참고문헌 2, XPINNs">[2]</a></sup>, the dashboard shows the interface losses. For SA-PINNs<sup class="reference-call"><a href="#ref-sa-pinns" aria-label="Reference 3, SA-PINNs" data-ko-label="참고문헌 3, SA-PINNs">[3]</a></sup>, it shows how the learned point weights evolved. A downloadable report includes the configuration, metrics, sensor readings, training history, and figures.</p>
+          <a class="line-link" href="https://github.com/minjae-choi99/Physics-Informed-Thermal-Digital-Twin/blob/67aa88aae42b6f1936fc53bfe117a40b0eff8076/docs/dashboard-guide.md" data-ko="대시보드 가이드 읽기 {0}">Read the dashboard guide <span aria-hidden="true">↗</span></a>
         </section>
       </div>
       <section class="shell project-results" aria-labelledby="thermal-references-title">
-        <h2 id="thermal-references-title">References</h2>
+        <h2 id="thermal-references-title" data-ko="참고문헌">References</h2>
         <ol class="reference-list">
-          <li id="ref-conventional-pinns">M. Raissi, P. Perdikaris, G. E. Karniadakis. <cite>Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations</cite>. <i>Journal of Computational Physics</i> 378 (2019) 686–707. <a href="https://doi.org/10.1016/j.jcp.2018.10.045" aria-label="DOI for Conventional PINNs">DOI</a></li>
-          <li id="ref-xpinns">A. D. Jagtap, G. E. Karniadakis. <cite>Extended physics-informed neural networks (XPINNs): A generalized space-time domain decomposition based deep learning framework for nonlinear partial differential equations</cite>. <i>Commun. Comput. Phys.</i> 28 (2020) 2002–2041. <a href="https://doi.org/10.4208/cicp.OA-2020-0164" aria-label="DOI for XPINNs">DOI</a></li>
-          <li id="ref-sa-pinns">L. D. McClenny, U. M. Braga-Neto. <cite>Self-adaptive physics-informed neural networks</cite>. <i>Journal of Computational Physics</i> 474 (2023) 111722. <a href="https://doi.org/10.1016/j.jcp.2022.111722" aria-label="DOI for SA-PINNs">DOI</a></li>
+          <li id="ref-conventional-pinns">M. Raissi, P. Perdikaris, G. E. Karniadakis. <cite>Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations</cite>. <i>Journal of Computational Physics</i> 378 (2019) 686–707. <a href="https://doi.org/10.1016/j.jcp.2018.10.045" aria-label="DOI for Conventional PINNs" data-ko-label="기존 PINNs 논문 DOI">DOI</a></li>
+          <li id="ref-xpinns">A. D. Jagtap, G. E. Karniadakis. <cite>Extended physics-informed neural networks (XPINNs): A generalized space-time domain decomposition based deep learning framework for nonlinear partial differential equations</cite>. <i>Commun. Comput. Phys.</i> 28 (2020) 2002–2041. <a href="https://doi.org/10.4208/cicp.OA-2020-0164" aria-label="DOI for XPINNs" data-ko-label="XPINNs 논문 DOI">DOI</a></li>
+          <li id="ref-sa-pinns">L. D. McClenny, U. M. Braga-Neto. <cite>Self-adaptive physics-informed neural networks</cite>. <i>Journal of Computational Physics</i> 474 (2023) 111722. <a href="https://doi.org/10.1016/j.jcp.2022.111722" aria-label="DOI for SA-PINNs" data-ko-label="SA-PINNs 논문 DOI">DOI</a></li>
         </ol>
       </section>
     </article>
   </main>
   <footer class="research-footer section-dark">
-    <div class="shell"><a href="#top">Back to top ↑</a></div>
+    <div class="shell"><a href="#top" data-ko="맨 위로 ↑">Back to top ↑</a></div>
   </footer>
 </body>
 </html>
