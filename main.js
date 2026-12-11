@@ -21,9 +21,9 @@
   const preferenceKey = 'minjae-portfolio-language';
   function preferredLanguage() {
     try {
-      return localStorage.getItem(preferenceKey) === 'en' ? 'en' : 'ko';
+      return localStorage.getItem(preferenceKey) === 'ko' ? 'ko' : 'en';
     } catch {
-      return 'ko';
+      return 'en';
     }
   }
 

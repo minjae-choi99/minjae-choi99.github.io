@@ -14,7 +14,7 @@ Visit `http://localhost:8000/` for Home, `/about/` for the biography and contact
 
 ## Korean and English
 
-The header switches between Korean (default) and English without navigating away. The browser saves the selection in local storage for the next page or visit. To test persistence across pages, use the local HTTP server above.
+The header switches between English (default) and Korean without navigating away. The browser saves the selection in local storage for the next page or visit. To test persistence across pages, use the local HTTP server above.
 
 Keep the English text in the HTML and add its Korean translation in `data-ko`. Use `{0}`, `{1}`, etc. for direct child elements in their original index order, placing them where they belong in the Korean sentence. Use `data-ko-label`, `data-ko-alt`, and `data-ko-content` for accessibility labels, image descriptions, and metadata. The interactive demo's changing labels are in `pinns-demo.js`.
 
